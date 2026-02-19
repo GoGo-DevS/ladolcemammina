@@ -78,39 +78,6 @@ button, input, textarea { font-family: inherit; }
   text-underline-offset: 3px;
 }
 
-/* ---------- Topbar ---------- */
-.topbar{
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(10,10,12,.78);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255,255,255,.08);
-}
-.topbar__inner{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 0;
-}
-.topbar__hint{
-  font-size: 13px;
-  color: var(--muted);
-}
-.topbar__cta{
-  font-size: 13px;
-  color: rgba(255,255,255,.92);
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.12);
-  background: rgba(255,255,255,.04);
-  transition: transform .18s ease, background .18s ease, border-color .18s ease;
-}
-.topbar__cta:hover{
-  transform: translateY(-1px);
-  background: rgba(255,255,255,.07);
-  border-color: rgba(255,255,255,.18);
-}
 
 /* ---------- Header / Nav ---------- */
 .header{
@@ -134,19 +101,6 @@ button, input, textarea { font-family: inherit; }
   align-items: center;
   gap: 10px;
   user-select: none;
-}
-.brand__mark{
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  color: #0b0b0c;
-  background:
-    radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.55), transparent 60%),
-    linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-  box-shadow: 0 12px 32px rgba(179,18,47,.22);
 }
 .brand__text{
   font-weight: 800;
@@ -378,15 +332,6 @@ button, input, textarea { font-family: inherit; }
   color: var(--muted2);
 }
 
-.hero__card{
-  border-radius: var(--radius);
-  border: 1px solid rgba(255,255,255,.10);
-  background: rgba(255,255,255,.04);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-}
 .hero__media{
   position: relative;
   min-height: 260px;
@@ -402,28 +347,6 @@ button, input, textarea { font-family: inherit; }
   border-radius: 16px;
   border: 1px dashed rgba(255,255,255,.14);
   background: rgba(0,0,0,.12);
-}
-.hero__mediaHint{
-  position: absolute;
-  left: 28px;
-  right: 28px;
-  bottom: 26px;
-  color: rgba(255,255,255,.85);
-  font-size: 13px;
-  line-height: 1.55;
-  z-index: 2;
-}
-.hero__cardFooter{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  padding: 18px;
-  border-top: 1px solid rgba(255,255,255,.08);
-  background: rgba(0,0,0,.16);
-}
-.hero__cardTitle{
-  font-weight: 700;
 }
 .pill{
   display: inline-flex;
@@ -441,10 +364,6 @@ button, input, textarea { font-family: inherit; }
 /* ---------- Sections ---------- */
 .section{
   padding: 64px 0;
-}
-.section--alt{
-  background: #B4BCCE;
-  color: #0C2444;
 }
 
 .section__head{
@@ -610,52 +529,8 @@ button, input, textarea { font-family: inherit; }
 
 /* ---------- Contact ---------- */
 
-/* El contenedor .contact solo envuelve, la grilla real es .contact__grid (como en tu home.html) */
 .contact{
   display: block;
-}
-
-.contact__grid{
-  display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  gap: 16px;
-  align-items: start;
-}
-
-/* En tu HTML, el lado izquierdo va dentro de contact__wrap */
-.contact__wrap{
-  display: grid;
-  gap: 14px;
-}
-
-/* Asignación de áreas */
-.contact__left,
-.contact_left{grid-area:left;}
-.contact__right,
-.contact_right{grid-area:form;}
-.contact__map,
-.contact_map{grid-area:map;}  
-
-.contact__info{
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
-}
-.infoCard{
-  border-radius: 16px;
-  border: 1px solid rgba(255,255,255,.10);
-  background: rgba(255,255,255,.04);
-  padding: 14px;
-}
-.infoCard__label{
-  font-size: 12px;
-  color: var(--muted2);
-}
-.infoCard__value{
-  margin-top: 6px;
-  font-weight: 800;
-  letter-spacing: .15px;
 }
 
 .form{
@@ -796,13 +671,6 @@ button, input, textarea { font-family: inherit; }
   box-shadow: 0 14px 45px rgba(0,0,0,.35);
 }
 
-.contact__mapFrame{
-  width: 100%;
-  height: 100%;
-  border: 0;
-  border-radius: 18px;
-  box-shadow: 0 18px 45px rgba(12, 36, 68, .18);
-}
 
 /* Responsive */
 @media (max-width: 840px){
@@ -867,7 +735,6 @@ button, input, textarea { font-family: inherit; }
   .contact__left  { grid-area: left; }
   .contact__right { grid-area: form; }
   .contact__map   { grid-area: map; }
-  .contact__info{ grid-template-columns: 1fr; }
   .header{ top: 0px; }
 }
 
@@ -889,8 +756,6 @@ button, input, textarea { font-family: inherit; }
     padding-right: 14px;
   }
 
-  /* Topbar/Header: que no se rompa ni se vaya a la derecha */
-  .topbar__inner{ flex-wrap: wrap; gap: 8px; }
   .header__inner{ flex-direction: column; align-items: stretch; gap: 10px; }
 
   /* Nav ordenado en móvil */
@@ -927,32 +792,6 @@ button, input, textarea { font-family: inherit; }
   .gallery{ grid-template-columns: 1fr; }
 }
 
-.wa-float{
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 60;
-  padding: 12px 14px;
-  border-radius: 999px;
-  font-weight: 800;
-  font-size: 14px;
-  color: #0b0b0c;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-  box-shadow: 0 18px 55px rgba(179,18,47,.22);
-  border: 1px solid rgba(255,255,255,.10);
-}
-.wa-float:hover{ transform: translateY(-1px); }
-
-/* =============================
-   MAPA (card con efecto)
-   ============================= */
-.map_card{
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  background: rgba(255,255,255,.92);
-}
 
 
 
@@ -984,10 +823,6 @@ button, input, textarea { font-family: inherit; }
 
 .gallery__item:hover img{
   transform: scale(1.05);
-}
-
-.gallery__item{
-  cursor: zoom-in;
 }
 
 .gallery__item::after{
@@ -1080,28 +915,10 @@ button, input, textarea { font-family: inherit; }
   cursor: pointer;
 }
 
-.lightbox__nav{
-  position: absolute;
-  z-index: 9999;  
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.14);
-  background: rgba(255,255,255,.08);
-  color: rgba(255,255,255,.95);
-  font-size: 28px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-}
-
 .lightbox__prev{ left: 18px; }
 .lightbox__next{ right: 18px; }
 
-.lightbox__close:hover,
-.lightbox__nav:hover{
+.lightbox__close:hover{
   background: rgba(255,255,255,.14);
 }
 
@@ -1464,52 +1281,6 @@ html, body { overflow-x: hidden; }
   background: rgba(230,72,72,.10);
 }
 
-/* ===============================
-   BACKGROUND MEDIA (foto / video)
-   =============================== */
-.has-bg{
-  position: relative;
-  overflow: hidden;
-}
-
-.section-bg{
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.section-bg .bg-media{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: saturate(1.05) contrast(1.05);
-  transform: scale(1.02);
-}
-
-/* Overlay oscuro + toque rojo (legibilidad y marca) */
-.section-bg::after{
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(900px 520px at 25% 20%, rgba(255, 45, 85, .18), transparent 60%),
-    linear-gradient(to bottom, rgba(0,0,0,.78), rgba(0,0,0,.88));
-}
-
-/* Asegura que el contenido quede arriba del fondo */
-.has-bg > .container,
-.has-bg > .container-wide,
-.has-bg > .hero__grid{
-  position: relative;
-  z-index: 1;
-}
-
-/* No ocultamos videos */
-@media (prefers-reduced-motion: reduce){
-  .section-bg video.bg-media{ display:block; }
-}
 
 /* =========================
    HERO VIDEO (safe)
@@ -1549,55 +1320,6 @@ html, body { overflow-x: hidden; }
   z-index: 1;
 }
 
-/* ===== Catálogo: extras (debajo de Tablas) ===== */
-#catalogo-extras .section-head{
-  margin-bottom: 14px;
-}
-
-.extras-grid{
-  display:grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-@media (max-width: 980px){
-  .extras-grid{ grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 640px){
-  .extras-grid{ grid-template-columns: 1fr; }
-}
-
-.extra-card{
-  background: var(--card);
-  border: 1px solid var(--stroke);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 16px;
-}
-
-.extra-title{
-  margin: 0 0 8px 0;
-  font-size: 18px;
-  letter-spacing: .2px;
-}
-
-.extra-list{
-  margin: 0;
-  padding-left: 18px;
-  color: var(--muted);
-  line-height: 1.55;
-}
-
-.extra-price{
-  margin-top: 12px;
-  display:inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.12);
-  background: rgba(0,0,0,.25);
-}
 
 /* === Video intermedio === */
 
@@ -1737,11 +1459,6 @@ html, body { overflow-x: hidden; }
   transform: scale(1);
 }
 
-.reveal.is-visible{
-  opacity: 1;
-  transform: none;
-}
-
 /* ===== Scroll Reveal (animaciones en scroll) ===== */
 .reveal{
   opacity: 0;
@@ -1749,11 +1466,6 @@ html, body { overflow-x: hidden; }
   transition: opacity .6s ease, transform .6s ease;
   transition-delay: var(--d, 0ms);
   will-change: opacity, transform;
-}
-
-.reveal.is-visible{
-  opacity: 1;
-  transform: none;
 }
 
 /* =========================
@@ -1839,17 +1551,6 @@ html, body { overflow-x: hidden; }
 .nav-toggle__icon::after{ top: 6px; }
 
 /* Estado abierto (X) */
-.nav-toggle.is-open .nav-toggle__icon{
-  background: transparent;
-}
-.nav-toggle.is-open .nav-toggle__icon::before{
-  top: 0;
-  transform: rotate(45deg);
-}
-.nav-toggle.is-open .nav-toggle__icon::after{
-  top: 0;
-  transform: rotate(-45deg);
-}
 
 /* Ajustes mobile */
 @media (max-width: 900px){
@@ -1955,35 +1656,6 @@ html, body { overflow-x: hidden; }
 .lightbox__img{
   transition: opacity .18s ease, transform .22s ease;
 }
-.lightbox__img.is-switching{
-  opacity: 0;
-  transform: scale(.985);
-}
-
-/* ===== Lightbox: transición suave next/prev ===== */
-#lightboxImg.lb-enter-next { animation: lbEnterNext .28s ease both; }
-#lightboxImg.lb-enter-prev { animation: lbEnterPrev .28s ease both; }
-
-@keyframes lbEnterNext {
-  from { opacity: 0; transform: translateX(28px) scale(.99); }
-  to   { opacity: 1; transform: translateX(0)    scale(1); }
-}
-@keyframes lbEnterPrev {
-  from { opacity: 0; transform: translateX(-28px) scale(.99); }
-  to   { opacity: 1; transform: translateX(0)     scale(1); }
-}
-
-/* Caption suave también */
-#lightboxCaption { transition: opacity .2s ease; }
-#lightboxCaption.is-fading { opacity: 0; }
-
-/* Respeta reduced motion */
-@media (prefers-reduced-motion: reduce){
-  #lightboxImg.lb-enter-next,
-  #lightboxImg.lb-enter-prev { animation: none !important; }
-  #lightboxCaption { transition: none !important; }
-}
-
 /* ===== Nav toggle (hamburguesa) ===== */
 .nav-toggle{
   display:none;
@@ -2037,24 +1709,7 @@ html, body { overflow-x: hidden; }
   /* oculta nav en móvil hasta abrir */
   .nav{ display:none; width:100%; }
 
-  .nav.is-open{
-    display:block;
-    margin-top:10px;
-    padding:10px;
-    border-radius:16px;
-    background: rgba(0,0,0,.35);
-    border: 1px solid rgba(255,255,255,.10);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
 
-  .nav ul{ flex-direction:column !important; gap:10px !important; }
-}
-
-/* Si te aparece esa “línea blanca”, normalmente es border-bottom o hr.
-   Esto mata separadores accidentales en el header mobile. */
-@media (max-width: 980px){
-  .header hr, .header .divider, .header .line, .header__inner::after{ display:none !important; }
 }
 
 .header__inner{
@@ -2149,10 +1804,6 @@ html, body { overflow-x: hidden; }
   border-radius: 18px;
   transition: opacity .25s ease, transform .25s ease;
 }
-
-.lb-enter{ opacity: 0; transform: scale(.98); }
-.lb-enter.lb-enter-next{ transform: translateX(18px) scale(.98); }
-.lb-enter.lb-enter-prev{ transform: translateX(-18px) scale(.98); }
 
 .lightbox.is-open .lightbox__img{
   opacity: 1;
@@ -2261,10 +1912,6 @@ html, body { overflow-x: hidden; }
 }
 
 /* ---------- Lightbox (Galería) ---------- */
-.no-scroll {
-  overflow: hidden !important;
-}
-
 .lightbox {
   position: fixed;
   inset: 0;
@@ -2715,11 +2362,6 @@ html, body { overflow-x: hidden; }
   transition: opacity .18s ease;
 }
 
-.modal.is-open{
-  opacity: 1;
-  pointer-events: auto;
-}
-
 .modal__dialog{
   transform: translateY(10px) scale(.985);
   opacity: 0;
@@ -2810,11 +2452,6 @@ html, body { overflow-x: hidden; }
 }
 
 /* ====== THEME: Light polish (override) ====== */
-.topbar{
-  background: rgba(255,255,255,.70);
-  border-bottom: 1px solid rgba(15,23,42,.08);
-  backdrop-filter: blur(12px);
-}
 
 .header{
   background: #0C2444;
@@ -2873,7 +2510,7 @@ html, body { overflow-x: hidden; }
 }
 
 /* Cards claras */
-.card, .service, .quote, .form, .tabla-card, .infoCard{
+.card, .service, .quote, .form, .tabla-card{
   background: rgba(255,255,255,.78);
   border-color: rgba(15,23,42,.10);
   box-shadow: 0 14px 40px rgba(2,6,23,.10);
@@ -2999,86 +2636,10 @@ select.form__input{
 /* ✅ Fix mensajes / alertas en móvil */
 @media (max-width: 768px) {
 
-  .messages,
-  .alert,
-  .form-message,
-  #formMessage,
-  #successMessage,
-  #errorMessage {
-    max-width: 92vw !important;
-    width: fit-content !important;
-    box-sizing: border-box !important;
-    margin: 12px auto !important;
-    padding: 10px 12px !important;
-    border-radius: 12px !important;
-    text-align: center !important;
-    word-break: break-word !important;
-  }
 
   /* =========================
    TOAST (Django messages)
    ========================= */
-  .messages{
-    position: fixed;
-    top: 18px;
-    right: 18px;
-    z-index: 9999;
-
-    margin: 0 !important;
-    padding: 0;
-    list-style: none;
-
-    width: min(520px, calc(100vw - 36px));
-    display: grid;
-    gap: 10px;
-  }
-
-  .messages li{
-    background: rgba(15, 23, 42, 0.92); /* azul oscuro elegante */
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 14px;
-    padding: 12px 14px;
-    box-shadow: 0 12px 30px rgba(0,0,0,.22);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    font-size: 14px;
-    line-height: 1.35;
-  }
-
-  /* Colores por tipo (Django tags: success, error, warning, info) */
-  .messages li.success{
-    border-color: rgba(34,197,94,.35);
-  }
-  .messages li.error{
-    border-color: rgba(239,68,68,.35);
-  }
-  .messages li.warning{
-    border-color: rgba(245,158,11,.35);
-  }
-  .messages li.info{
-    border-color: rgba(59,130,246,.35);
-  }
-
-  /* Mobile: que no tape la cabecera */
-  @media (max-width: 640px){
-    .messages{
-      top: 86px;
-      right: 12px;
-      width: calc(100vw - 24px);
-    }
-  }
-  .nav__menu {
-        background-color: #F8F9FA; /* Blanco humo */
-    }
-
-  .nav__menu .nav__link {
-        color: #0C2444; /* Azul marino */
-    }
-
-  .nav__menu .nav__link:hover {
-        color: #FF9900; /* Naranja mandarina */
-    }
 }
 
 /* ===== Overlay menú móvil (fade suave) ===== */
@@ -3094,10 +2655,6 @@ select.form__input{
   z-index: 998; /* debajo del panel (999), encima del contenido */
 }
 
-body.nav-open .nav-overlay{
-  opacity: 1;
-  pointer-events: auto;
-}
 
 @media (min-width: 900px){
   .nav-overlay{ display:none; }
@@ -3581,170 +3138,6 @@ body.modal-open{
   overflow: hidden;
 }
 
-/* ===========================
-   FIX DEFINITIVO: MODAL CATÁLOGO (mobile + desktop)
-   Pegar al FINAL del main.css
-   =========================== */
-
-.modal.modal--catalogo {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-
-  background: rgba(12, 36, 68, 0.45);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
-}
-
-.modal.modal--catalogo.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.modal--catalogo .modal__dialog {
-  width: min(1100px, 96vw);
-  max-height: min(720px, calc(100vh - 48px));
-  border-radius: 26px;
-  overflow: hidden;            /* CLAVE: que no scrollee el dialog */
-  background: #F8F9FA;
-  box-shadow: 0 18px 60px rgba(0,0,0,.25);
-  border: 1px solid rgba(180,188,206,.45);
-}
-
-.modal--catalogo .modal__content {
-  height: 100%;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  background: #F8F9FA;
-  overflow: hidden;            /* CLAVE */
-}
-
-.modal--catalogo .modal__media {
-  background: #E9EDF4;
-  overflow: hidden;
-}
-
-.modal--catalogo .modal__media img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;           /* que se vea “más” y sin bordes raros */
-  object-position: center;
-}
-
-.modal--catalogo .modal__info {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-
-  padding: 22px 22px 18px;
-  overflow: hidden;            /* CLAVE: el scroll vive en .modal__body */
-  background: #F8F9FA;
-}
-
-.modal--catalogo .modal__close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid rgba(180,188,206,.65);
-  background: rgba(248,249,250,.92);
-  color: #0C2444;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  z-index: 5;
-}
-
-.modal--catalogo .modal__title {
-  margin: 54px 0 6px;          /* deja espacio al botón X */
-  color: #0C2444;
-}
-
-.modal--catalogo .modal__subtitle {
-  margin: 0 0 12px;
-  color: rgba(12, 36, 68, .75);
-}
-
-.modal--catalogo .modal__body {
-  flex: 1 1 auto;
-  overflow-y: auto;            /* CLAVE: este es el único scroll */
-  padding-right: 6px;
-  -webkit-overflow-scrolling: touch;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-  overscroll-behavior: contain;
-  padding-right: 6px; /* para que no se pegue al scrollbar */
-}
-
-.modal--catalogo .modal__list {
-  margin: 0 0 12px;
-}
-
-.modal--catalogo .modal__price {
-  margin-top: 8px;
-}
-
-.modal--catalogo .modal__actions {
-  flex: 0 0 auto;
-  display: flex;
-  gap: 12px;
-
-  margin-top: 14px;
-  padding-top: 14px;
-
-  background: rgba(248, 249, 250, 0.96);
-  border-top: 1px solid rgba(180,188,206,.55);
-
-  position: sticky;            /* CLAVE: ahora sí se pega */
-  bottom: 0;
-  z-index: 10;                 /* CLAVE: que no “desaparezca” */
-}
-
-.modal--catalogo .modal__actions .btn {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-/* ====== Mobile ====== */
-@media (max-width: 860px) {
-  .modal--catalogo .modal__dialog {
-    width: min(520px, 94vw);
-    max-height: calc(100vh - 28px);
-    border-radius: 26px;
-    overflow: hidden;
-  }
-
-  .modal--catalogo .modal__content {
-    grid-template-columns: 1fr;
-    grid-template-rows: 44vh 1fr; /* foto grande arriba */
-  }
-
-  .modal--catalogo .modal__media img {
-    object-fit: cover;          /* foto grande y “rica” */
-  }
-
-  .modal--catalogo .modal__info {
-    padding: 18px 18px 14px;
-  }
-
-  .modal--catalogo .modal__title {
-    margin-top: 52px;
-  }
-}
 
 /* ================= MODAL CATALOGO (FIX ANDROID SCROLL) ================= */
 
@@ -3960,26 +3353,6 @@ body.modal-open{
 }
 
 /* ===== Validación de formulario (errores) ===== */
-.field-error{
-  margin-top: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #d93025; /* rojo */
-}
-
-/* bordes en rojo si está inválido y ya intentaron enviar */
-/* ===== Validación premium (no muestra rojo hasta intentar enviar) ===== */
-#quoteForm .field__error{
-  display:none;
-  margin-top:6px;
-  font-size:12px;
-  color:#c0392b;
-  font-weight:600;
-}
-
-#quoteForm.was-validated .field__error.is-visible{
-  display:block;
-}
 
 #quoteForm.was-validated input:invalid,
 #quoteForm.was-validated select:invalid,
@@ -4040,39 +3413,6 @@ body.modal-open{
   background-size: 6px 6px, 6px 6px;
   background-repeat:no-repeat;
   padding-right:42px;
-}
-
-/* ===== Form premium (select) ===== */
-.form__select,
-select {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-
-  width: 100%;
-  padding: 12px 44px 12px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(15, 23, 42, 0.18);
-  background-color: rgba(255, 255, 255, 0.92);
-
-  font: inherit;
-  color: #0f172a;
-  outline: none;
-
-  background-image:
-    linear-gradient(45deg, transparent 50%, #0b2a4a 50%),
-    linear-gradient(135deg, #0b2a4a 50%, transparent 50%);
-  background-position:
-    calc(100% - 22px) calc(50% - 3px),
-    calc(100% - 16px) calc(50% - 3px);
-  background-size: 6px 6px, 6px 6px;
-  background-repeat: no-repeat;
-}
-
-.form__select:focus,
-select:focus {
-  border-color: rgba(245, 158, 11, 0.65);
-  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
 }
 
 /* ===== Form premium (select) ===== */
