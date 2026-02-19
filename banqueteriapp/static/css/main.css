@@ -1,0 +1,4338 @@
+/* =========================================================
+   BanqueteriAPP - main.css (premium clean landing)
+   - Sin frameworks
+   - Responsive
+   - Tipografías: Inter + Fraunces (cargadas en base.html)
+========================================================= */
+
+:root{
+
+  /* Fondo general */
+  --bg: #F8F9FA;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+
+  /* Bordes / tarjetas */
+  --card: rgba(255,255,255,.92);
+  --card-2: rgba(255,255,255,.98);
+  --stroke: rgba(12,36,68,.12);
+
+  /* Texto */
+  --text: #0C2444;        /* Azul Marino Profundo */
+  --muted: rgba(12,36,68,.75);
+  --muted2: rgba(12,36,68,.55);
+
+  /* 🎨 NUEVA IDENTIDAD */
+  --brand: #FF9900;       /* Naranja Mandarina (CTA) */
+  --brand-2: #e68600;     /* Hover más oscuro */
+  --brand-soft: rgba(255,153,0,.14);
+
+  --accent: var(--brand);
+  --accent-2: var(--brand-2);
+
+  /* Secundarios */
+  --navy: #0C2444;        /* Azul Marino */
+  --silver: #B4BCCE;      /* Gris Plateado */
+  --lavender: #9D82B5;    /* Lavanda */
+
+  --shadow: 0 18px 60px rgba(12,36,68,.15);
+
+  --radius: 18px;
+  --radius-sm: 12px;
+  --maxw: 1100px;
+
+  --font-sans: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+}
+
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html, body { overflow-x: hidden; }
+body{
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: linear-gradient(180deg, #f7f8f9 0%, var(--bg) 55%, #eef1f4 100%);
+  overflow-x: hidden;
+}
+
+
+img{ max-width: 100%; display: block; }
+a{ color: inherit; text-decoration: none; }
+button, input, textarea { font-family: inherit; }
+::selection{ background: rgba(179,18,47,.35); }
+
+.container{
+  width: min(var(--maxw), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.muted{ color: var(--muted); }
+.muted.small{ font-size: 13px; line-height: 1.45; }
+.small{ font-size: 13px; line-height: 1.45; }
+
+.link{
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(10,10,12,.78);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.topbar__inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+.topbar__hint{
+  font-size: 13px;
+  color: var(--muted);
+}
+.topbar__cta{
+  font-size: 13px;
+  color: rgba(255,255,255,.92);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.topbar__cta:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.18);
+}
+
+/* ---------- Header / Nav ---------- */
+.header{
+  position: sticky;
+  top: 0px; /* debajo de topbar */
+  z-index: 35;
+  background: rgba(11,11,12,.55);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.header__inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+.brand__mark{
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #0b0b0c;
+  background:
+    radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.55), transparent 60%),
+    linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  box-shadow: 0 12px 32px rgba(179,18,47,.22);
+}
+.brand__text{
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: white;
+}
+
+.nav{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nav__link{
+  font-size: 14px;
+  color: rgba(255,255,255,.86);
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.nav__link:hover{
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.95);
+  transform: translateY(-1px);
+}
+.nav__link--btn{
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+}
+.nav__link--btn:hover{
+  border-color: rgba(255,255,255,.22);
+  background: rgba(255,255,255,.10);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding: 56px 0 22px;
+}
+.hero__grid{
+  display: grid;
+  grid-template-columns: 1.2fr .9fr;
+  gap: 22px;
+  align-items: stretch;
+}
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255,255,255,.88);
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+}
+
+.badge{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  width: fit-content;
+}
+
+.badge__item{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.badge__item::before{
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--lavender);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.65);
+}
+
+.badge__item--mat::before{ background: var(--lavender); }
+.badge__item--emp::before{ background: var(--brand); }
+.badge__item--cel::before{ background: var(--accent); }
+
+
+
+/* =============================
+   BADGE con dot por item
+   ============================= */
+.badge::before{
+  content: none !important;
+  display: none !important;
+}
+
+.badge{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badge__item{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge__item::before{
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--badge-dot, var(--accent-3));
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, .18);
+}
+
+.badge__item--m{ --badge-dot: var(--accent-3); } /* lila */
+.badge__item--e{ --badge-dot: var(--accent); }   /* amarillo */
+.badge__item--c{ --badge-dot: var(--brand-2); }  /* azul */
+
+
+.badge::before{
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #9D82B5;
+  box-shadow: 0 0 0 4px rgba(179,18,47,.16);
+}
+.hero__title{
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: .1px;
+  font-size: clamp(38px, 4.2vw, 56px);
+  line-height: 1.05;
+  margin: 14px 0 10px;
+}
+.accent{
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero__subtitle{
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.hero__actions{
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.92);
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.09);
+  border-color: rgba(255,255,255,.20);
+}
+.btn--primary{
+  background: #FF9900;
+  color: #0C2444;
+  border: none;
+  box-shadow: 0 12px 30px rgba(255,153,0,.35);
+}
+
+.btn--primary:hover{
+  background: #e68600;
+  transform: translateY(-2px);
+}
+.btn--ghost{
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,.14);
+}
+.btn--ghost:hover{
+  border-color: rgba(230,72,72,.45);
+  box-shadow: 0 12px 36px rgba(230,72,72,.15);
+}
+.btn--full{
+  width: 100%;
+}
+
+.hero__stats{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.stat{
+  padding: 14px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+}
+.stat__num{
+  font-weight: 800;
+  letter-spacing: .2px;
+  font-size: 18px;
+}
+.stat__label{
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted2);
+}
+
+.hero__card{
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.hero__media{
+  position: relative;
+  min-height: 260px;
+  background:
+    radial-gradient(420px 260px at 30% 20%, rgba(201,162,39,.22), transparent 55%),
+    radial-gradient(400px 260px at 75% 30%, rgba(255,223,122,.10), transparent 55%),
+    linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+}
+.hero__media::after{
+  content:"";
+  position:absolute;
+  inset: 16px;
+  border-radius: 16px;
+  border: 1px dashed rgba(255,255,255,.14);
+  background: rgba(0,0,0,.12);
+}
+.hero__mediaHint{
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 26px;
+  color: rgba(255,255,255,.85);
+  font-size: 13px;
+  line-height: 1.55;
+  z-index: 2;
+}
+.hero__cardFooter{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  background: rgba(0,0,0,.16);
+}
+.hero__cardTitle{
+  font-weight: 700;
+}
+.pill{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b0b0c;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+
+}
+
+/* ---------- Sections ---------- */
+.section{
+  padding: 64px 0;
+}
+.section--alt{
+  background: #B4BCCE;
+  color: #0C2444;
+}
+
+.section__head{
+  display: grid;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.section__title{
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.12;
+  margin: 0;
+}
+.section__lead{
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 70ch;
+}
+
+.center{ display: grid; place-items: center; margin-top: 22px; }
+
+/* ---------- Split (Nosotros) ---------- */
+.split{
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 18px;
+  align-items: start;
+}
+.split__left{ display: grid; gap: 14px; }
+.split__right{ display: grid; gap: 12px; }
+
+.checklist{
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 2px;
+  display: grid;
+  gap: 10px;
+}
+.checklist li{
+  position: relative;
+  padding-left: 28px;
+  color: rgba(255,255,255,.86);
+  line-height: 1.6;
+}
+.checklist li::before{
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #0b0b0c;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.inlineCTA{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* ---------- Cards ---------- */
+.card{
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  padding: 18px;
+}
+.card--soft{
+  background: rgba(255,255,255,.03);
+}
+.card__title{
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+
+/* ---------- Services ---------- */
+.cards{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.service{
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  box-shadow: 0 10px 35px rgba(0,0,0,.25);
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.service:hover{
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.16);
+}
+.service h3{
+  margin: 10px 0 8px;
+  font-size: 16px;
+}
+.service .icon{
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+}
+.mini{
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  display: grid;
+  gap: 6px;
+}
+
+
+
+/* ---------- Testimonials ---------- */
+.testimonials{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.quote{
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+}
+.quote p{
+  margin: 0;
+  color: rgba(255,255,255,.86);
+  line-height: 1.65;
+}
+.quote__meta{
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+
+  /* ✅ Lavanda real */
+  background: var(--lavender);
+
+  /* aro suave premium */
+  box-shadow: 0 0 0 3px rgba(157,130,181,.22);
+  flex: 0 0 10px;
+}
+
+/* ---------- Contact ---------- */
+
+/* El contenedor .contact solo envuelve, la grilla real es .contact__grid (como en tu home.html) */
+.contact{
+  display: block;
+}
+
+.contact__grid{
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* En tu HTML, el lado izquierdo va dentro de contact__wrap */
+.contact__wrap{
+  display: grid;
+  gap: 14px;
+}
+
+/* Asignación de áreas */
+.contact__left,
+.contact_left{grid-area:left;}
+.contact__right,
+.contact_right{grid-area:form;}
+.contact__map,
+.contact_map{grid-area:map;}  
+
+.contact__info{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.infoCard{
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  padding: 14px;
+}
+.infoCard__label{
+  font-size: 12px;
+  color: var(--muted2);
+}
+.infoCard__value{
+  margin-top: 6px;
+  font-weight: 800;
+  letter-spacing: .15px;
+}
+
+.form{
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(12,36,68,.12);
+  border-radius: 18px;
+  padding: 16px; /* menos alto */
+  box-shadow: 0 18px 55px rgba(12,36,68,.16);
+  backdrop-filter: blur(10px);
+}
+
+.form__label{
+  font-weight: 700;
+  color: rgba(12,36,68,.90);
+}
+
+.form__muted{
+  color: rgba(12,36,68,.55);
+}
+
+.form__row{
+  display: grid;
+  gap: 8px;
+  margin: 0; /* el spacing lo maneja .form__grid */
+  margin-bottom: 10px;
+}
+
+
+/* Filas dobles: Teléfono+Tipo / Fecha+Invitados */
+.form__row--2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+/* Contenedor de filas del formulario */
+.form__grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px; /* menos separación vertical */
+}
+.form__label{
+  font-size: 13px;
+  color: rgba(255,255,255,.86);
+}
+.form__input{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.14);
+  background: rgba(255,255,255,.92);
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.form__input:focus{
+  border-color: rgba(11,42,74,.45);
+  box-shadow: 0 0 0 3px rgba(11,42,74,.12);
+}
+
+.form__textarea{min-height:74px;resize:vertical}
+
+/* --- Validación premium: NO rojo al cargar --- */
+#quoteForm:not(.is-validated) .form__input:invalid{
+  border-color: rgba(0,0,0,.14);
+  box-shadow: none;
+}
+
+/* --- Rojo SOLO cuando el usuario intenta enviar --- */
+#quoteForm.is-validated .form__input:invalid{
+  border-color: rgba(220,53,69,.85);
+  box-shadow: 0 0 0 3px rgba(220,53,69,.14);
+}
+
+#quoteForm.is-validated .form__input:valid{
+  border-color: rgba(11,42,74,.25);
+}
+
+/* Mensajes de error en rojo y en español (ya lo tienes, acá lo “premium”) */
+.form__error{
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(220,53,69,.95);
+  font-weight: 600;
+}
+
+/* Hint */
+.hint{
+  display:block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(15,23,42,.75);
+}
+
+/* Select premium */
+.select-wrap{
+  position: relative;
+}
+.form__select{
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+}
+.select-wrap::after{
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid rgba(15,23,42,.55);
+  border-bottom: 2px solid rgba(15,23,42,.55);
+  transform: translateY(-60%) rotate(45deg);
+  pointer-events: none;
+}
+.form__input:hover{
+  border-color: rgba(255,255,255,.18);
+}
+.form__input:focus{
+  border-color: rgba(255,223,122,.35);
+  background: rgba(0,0,0,.26);
+}
+.form__input::placeholder{
+  color: rgba(255,255,255,.45);
+}
+.form__input--area{
+  min-height: 80px;
+  resize: vertical;
+}
+
+.contact__map{
+  margin-top: 14px;
+  height: 575px; /* antes 360: más compacto y “cuadrado” con el form */
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  box-shadow: 0 14px 45px rgba(0,0,0,.35);
+}
+
+.contact__mapFrame{
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(12, 36, 68, .18);
+}
+
+/* Responsive */
+@media (max-width: 840px){
+  .contact__map{ height: 265px; }
+}
+
+
+/* ---------- Footer ---------- */
+.footer{
+  padding: 44px 0 18px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  background: rgba(0,0,0,.16);
+}
+.footer__grid{
+  display: grid;
+  grid-template-columns: 1.2fr .9fr .9fr;
+  gap: 18px;
+  align-items: start;
+}
+.footer__brand{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.footer__title{
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+.footer__list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--muted);
+  display: grid;
+  gap: 8px;
+}
+.footer__bottom{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  color: var(--muted2);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 840px){
+  .hero__grid{ grid-template-columns: 1fr; }
+  .split{ grid-template-columns: 1fr; }
+  .cards{ grid-template-columns: 1fr; }
+  .gallery{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .testimonials{ grid-template-columns: 1fr; }
+  .contact {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "form"
+      "map";
+  }
+
+  .contact__left  { grid-area: left; }
+  .contact__right { grid-area: form; }
+  .contact__map   { grid-area: map; }
+  .contact__info{ grid-template-columns: 1fr; }
+  .header{ top: 0px; }
+}
+
+/* Evita "caja sobre caja": la caja debe ser SOLO el .form */
+.contact__right{
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+@media (max-width: 520px){
+
+  /* Container más estable (evita "descentrado" por cálculos/scrollbars) */
+  .container{
+    width: 100%;
+    max-width: var(--maxw);
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* Topbar/Header: que no se rompa ni se vaya a la derecha */
+  .topbar__inner{ flex-wrap: wrap; gap: 8px; }
+  .header__inner{ flex-direction: column; align-items: stretch; gap: 10px; }
+
+  /* Nav ordenado en móvil */
+  .nav{
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav__link{ padding: 8px 10px; }
+  .nav__link--btn{ margin-left: auto; }
+
+  /* Layout general */
+  .hero{ padding-top: 40px; }
+  .hero__stats{ grid-template-columns: 1fr; }
+
+  /* GALERÍA: mantiene grid 2 columnas como la “2da foto” */
+  .gallery{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .form__grid{ grid-template-columns: 1fr; }
+
+  /* Footer: que no quede “corrida” la info */
+  .footer__grid{
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+
+@media (max-width: 360px){
+  .gallery{ grid-template-columns: 1fr; }
+}
+
+.wa-float{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  padding: 12px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #0b0b0c;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  box-shadow: 0 18px 55px rgba(179,18,47,.22);
+  border: 1px solid rgba(255,255,255,.10);
+}
+.wa-float:hover{ transform: translateY(-1px); }
+
+/* =============================
+   MAPA (card con efecto)
+   ============================= */
+.map_card{
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: rgba(255,255,255,.92);
+}
+
+
+
+/* ===== Galería (grid de miniaturas) ===== */
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+
+.gallery__item{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* clave */
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+}
+
+.gallery__item img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* magia */
+  transition: transform .3s ease;
+}
+
+.gallery__item:hover img{
+  transform: scale(1.05);
+}
+
+.gallery__item{
+  cursor: zoom-in;
+}
+
+.gallery__item::after{
+  content: "Ver";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .3px;
+  color: rgba(255,255,255,.92);
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.15),
+    rgba(0,0,0,.55)
+  );
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+
+.gallery__item::before,
+.gallery__item::after {
+  pointer-events: none;
+}
+
+.gallery__item:hover::after{
+  opacity: 1;
+}
+
+.brand__logo{
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+/* =========================================================
+   LIGHTBOX – Galería (overlay premium)
+========================================================= */
+.lightbox{
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  place-items: center;
+  padding: 22px;
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(10px);
+}
+
+.lightbox.is-open{
+  display: grid;
+}
+
+.lightbox__figure{
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  place-items: center;
+}
+
+.lightbox__img{
+  max-width: min(1100px, 92vw);
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 24px 70px rgba(0,0,0,.65);
+  background: rgba(255,255,255,.04);
+}
+
+.lightbox__caption{
+  font-size: 13px;
+  color: rgba(255,255,255,.72);
+}
+
+.lightbox__close{
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.95);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.lightbox__nav{
+  position: absolute;
+  z-index: 9999;  
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.95);
+  font-size: 28px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox__prev{ left: 18px; }
+.lightbox__next{ right: 18px; }
+
+.lightbox__close:hover,
+.lightbox__nav:hover{
+  background: rgba(255,255,255,.14);
+}
+
+/* ===== Galería responsive (no rompe lo actual) ===== */
+.gallery {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Mantener tiles uniformes */
+.gallery__item {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  aspect-ratio: 4 / 3;   /* cambia a 1/1 si quieres cuadradas */
+  object-fit: cover;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Móvil */
+@media (max-width: 640px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* ===== FIX centrado layout ===== */
+.container{
+  width: 100%;
+  max-width: 1100px;          /* ajusta si quieres */
+  margin-inline: auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+
+/* (por si algún elemento está empujando horizontalmente) */
+html, body { overflow-x: hidden; }
+
+#galeria .container{
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* =========================
+   Toast messages (Django messages)
+========================= */
+/* ===== Toasts (Django messages) ===== */
+.toast-stack{
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: auto;
+
+  display: grid;
+  gap: 10px;
+
+  z-index: 99999;
+  pointer-events: none; /* el stack no bloquea clicks */
+}
+
+.toast{
+  pointer-events: auto; /* pero cada toast sí recibe clicks */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 280px;
+  max-width: min(520px, calc(100vw - 32px));
+
+  padding: 12px 14px;
+  border-radius: 14px;
+
+  background: rgba(20, 26, 36, .92);
+  border: 1px solid rgba(255,255,255,.14);
+  color: #fff;
+
+  box-shadow: 0 18px 45px rgba(0,0,0,.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.toast__body{
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.toast__close{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* variantes por tags */
+.toast--success{
+  border-left: 4px solid #f59e0b; /* acento (amarillo/naranja) */
+}
+.toast--error, .toast--danger{
+  border-left: 4px solid #ef4444;
+}
+.toast--info{
+  border-left: 4px solid #60a5fa;
+}
+
+/* en móvil: centrado arriba */
+@media (max-width: 640px){
+  .toast-stack{
+    left: 12px;
+    right: 12px;
+    top: 12px;
+  }
+  .toast{
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+
+
+
+.toast{
+  pointer-events: auto;
+  border-radius: 14px;
+  padding: 12px 12px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(20, 20, 20, .85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 55px rgba(0,0,0,.45);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 10px;
+  transform: translateY(-8px);
+  opacity: 0;
+  animation: toastIn .28s ease-out forwards;
+}
+
+.toast__body{
+  font-size: 14px;
+  line-height: 1.35;
+  color: rgba(255,255,255,.92);
+}
+
+.toast__close{
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.9);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.toast__close:hover{
+  background: rgba(255,255,255,.10);
+}
+
+.toast--success{ border-color: rgba(77, 214, 132, .35); }
+.toast--error{ border-color: rgba(255, 98, 98, .35); }
+.toast--warning{ border-color: rgba(255, 210, 77, .35); }
+.toast--info{ border-color: rgba(80, 160, 255, .35); }
+
+.toast.is-hiding{
+  animation: toastOut .24s ease-in forwards;
+}
+
+@keyframes toastIn{
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastOut{
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ==============================
+   SECCIONES CON FOTO DE FONDO
+   ============================== */
+/* === Secciones con foto de fondo (no bloquea clicks) === */
+.section--photo{
+  position: relative;
+  overflow: hidden;
+}
+
+/* imagen de fondo */
+.section--photo::before{
+  content:"";
+  position: absolute;            /* IMPORTANTE: NO fixed */
+  inset: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .22;                  /* ajusta 0.15–0.30 */
+  filter: saturate(1.05) contrast(1.05) brightness(.85);
+  z-index: 0;
+  pointer-events: none;          /* CLAVE: no bloquear clicks */
+}
+
+/* velo oscuro para legibilidad */
+.section--photo::after{
+  content:"";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1200px 700px at 20% 20%, rgba(31,122,106,.14), transparent 60%),
+    linear-gradient(to bottom, rgba(255,255,255,.60), rgba(255,255,255,.78));
+  z-index: 1;
+  pointer-events: none;          /* CLAVE */
+}
+
+/* el contenido va arriba del fondo */
+.section--photo > *{
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ==============================
+   TABLAS (cards)
+   ============================== */
+
+.tablas__grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 18px;
+}
+
+@media (max-width: 980px){
+  .tablas__grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px){
+  .tablas__grid{ grid-template-columns: 1fr; }
+}
+
+.tabla-card{
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.tabla-card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(240,57,58,.35);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+.tabla-card__media{
+  height: 160px;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.tabla-card__media::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.10), rgba(0,0,0,.78));
+}
+
+.tabla-card__body{
+  padding: 16px 16px 14px;
+}
+
+.tabla-card__title{
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.tabla-card__meta{
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 10px 0;
+}
+
+.tabla-card__list{
+  margin: 0;
+  padding-left: 18px;
+  color: rgba(255,255,255,.82);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.tabla-card__price{
+  margin-top: 12px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(240,57,58,.28);
+  background: rgba(240,57,58,.10);
+}
+
+.tabla-card__price strong{
+  font-size: 16px;
+  color: rgba(255,255,255,.95);
+}
+
+.badge-red{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(240,57,58,.35);
+  background: rgba(240,57,58,.12);
+  color: rgba(255,255,255,.90);
+  font-size: 13px;
+}
+
+/* --- Tablas: look catálogo --- */
+.tabla-card{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(20,20,24,.55);
+  backdrop-filter: blur(10px);
+}
+.tabla-card:hover{
+  border-color: rgba(230,72,72,.45);
+  box-shadow: 0 18px 50px rgba(0,0,0,.50);
+}
+.tabla-card__price{
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(230,72,72,.35);
+  background: rgba(230,72,72,.10);
+}
+.badge-red{
+  border-color: rgba(230,72,72,.35);
+  background: rgba(230,72,72,.10);
+}
+
+/* ===============================
+   BACKGROUND MEDIA (foto / video)
+   =============================== */
+.has-bg{
+  position: relative;
+  overflow: hidden;
+}
+
+.section-bg{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.section-bg .bg-media{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05) contrast(1.05);
+  transform: scale(1.02);
+}
+
+/* Overlay oscuro + toque rojo (legibilidad y marca) */
+.section-bg::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 520px at 25% 20%, rgba(255, 45, 85, .18), transparent 60%),
+    linear-gradient(to bottom, rgba(0,0,0,.78), rgba(0,0,0,.88));
+}
+
+/* Asegura que el contenido quede arriba del fondo */
+.has-bg > .container,
+.has-bg > .container-wide,
+.has-bg > .hero__grid{
+  position: relative;
+  z-index: 1;
+}
+
+/* No ocultamos videos */
+@media (prefers-reduced-motion: reduce){
+  .section-bg video.bg-media{ display:block; }
+}
+
+/* =========================
+   HERO VIDEO (safe)
+========================= */
+.hero-media{
+  position: relative;
+  overflow: hidden;         /* clave: respeta bordes redondeados */
+}
+
+.hero-media__bg{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;     /* clave: NO bloquea clicks */
+}
+
+.hero-media__video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05) contrast(1.05);
+}
+
+
+#videoInicialColor
+.hero-media__overlay{
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1200px 600px at 10% 20%, rgba(5, 34, 163, 0.35), transparent 55%),
+    linear-gradient(to bottom, rgba(0,0,0,.15), rgba(0,0,0,.55));
+}
+
+.hero-media__content{
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Catálogo: extras (debajo de Tablas) ===== */
+#catalogo-extras .section-head{
+  margin-bottom: 14px;
+}
+
+.extras-grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 980px){
+  .extras-grid{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px){
+  .extras-grid{ grid-template-columns: 1fr; }
+}
+
+.extra-card{
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.extra-title{
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  letter-spacing: .2px;
+}
+
+.extra-list{
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.extra-price{
+  margin-top: 12px;
+  display:inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.25);
+}
+
+/* === Video intermedio === */
+
+.section.section--video-break{
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  padding: 0;          /* <-- mata las barras negras (padding de .section) */
+  margin: 0;           /* sin márgenes raros */
+  overflow: hidden;
+  background: transparent; /* <-- evita franjas negras si algo no cubre */
+  border-radius: 0;
+}
+
+/* El video debe ser absoluto para cubrir SIEMPRE */
+.section.section--video-break > video{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay suave para legibilidad (opcional, pero recomendado) */
+.section.section--video-break::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,.35));
+  pointer-events:none;
+}
+
+/* El texto encima del video */
+.video-overlay{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.section--video-break {
+  box-shadow: none;
+}
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.video-overlay h2{
+  font-size: clamp(28px, 3vw, 44px);
+  margin: 0 0 6px;
+  color: #fff;
+  text-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.video-overlay > *{
+  position: relative;
+  z-index: 1;
+}
+
+.video-overlay p{
+  margin: 0;
+  color: rgba(255,255,255,.85);
+  max-width: 680px;
+  text-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+
+
+/* =========================
+   Micro-interacciones (hover)
+   ========================= */
+.card, .tabla-card, .gallery__item img {
+  transform: translateZ(0); /* evita “saltitos” */
+}
+
+.card:hover, .tabla-card:hover {
+  transform: translateY(-3px);
+}
+
+.card:hover {
+  /* si ya tienes shadow, esto no la destruye: solo acompaña */
+  box-shadow: 0 14px 40px rgba(0,0,0,.35);
+}
+
+.btn, button, .chip, a.button {
+  transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease;
+}
+
+.btn:hover, button:hover, a.button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn:active, button:active, a.button:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+
+.reveal.is-in{
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Variantes opcionales */
+.reveal--up{ transform: translateY(18px); }
+.reveal--down{ transform: translateY(-18px); }
+.reveal--left{ transform: translateX(18px); }
+.reveal--right{ transform: translateX(-18px); }
+.reveal--scale{ transform: scale(.98); }
+
+.reveal.is-in.reveal--up,
+.reveal.is-in.reveal--down,
+.reveal.is-in.reveal--left,
+.reveal.is-in.reveal--right{
+  transform: translate(0,0);
+}
+.reveal.is-in.reveal--scale{
+  transform: scale(1);
+}
+
+.reveal.is-visible{
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Scroll Reveal (animaciones en scroll) ===== */
+.reveal{
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s ease;
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible{
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================
+   Scroll Reveal (final override)
+   Variantes: up / zoom / fade
+   ========================= */
+.reveal{
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 520ms ease,
+    transform 620ms cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--d, 0ms);
+  will-change: transform, opacity;
+}
+
+.reveal.reveal--zoom{
+  transform: scale(.965);
+}
+
+.reveal.reveal--fade{
+  transform: none;
+}
+
+.reveal.is-visible{
+  opacity: 1;
+  transform: none;
+}
+
+/* Si quieres que el zoom vuelva a 1 explícito */
+.reveal.reveal--zoom.is-visible{
+  transform: scale(1);
+}
+
+/* Accesibilidad: si el usuario pide menos movimiento, no hacemos transforms.
+   (OJO: tu JS ya respeta esto por defecto) */
+@media (prefers-reduced-motion: reduce){
+  .reveal{
+    transition: opacity 220ms ease;
+    transform: none !important;
+  }
+}
+
+/* ===========================
+   NAV RESPONSIVE + HAMBURGUESA
+=========================== */
+
+/* Botón hamburguesa (desktop oculto) */
+.nav-toggle{
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(12,12,12,.45);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icono 3 líneas */
+.nav-toggle__icon{
+  position: relative;
+  width: 18px;
+  height: 2px;
+  background: rgba(255,255,255,.9);
+  display: block;
+  border-radius: 2px;
+}
+.nav-toggle__icon::before,
+.nav-toggle__icon::after{
+  content:"";
+  position:absolute;
+  left:0;
+  width: 18px;
+  height: 2px;
+  background: rgba(255,255,255,.9);
+  border-radius: 2px;
+  transition: transform .2s ease, top .2s ease, opacity .2s ease;
+}
+.nav-toggle__icon::before{ top: -6px; }
+.nav-toggle__icon::after{ top: 6px; }
+
+/* Estado abierto (X) */
+.nav-toggle.is-open .nav-toggle__icon{
+  background: transparent;
+}
+.nav-toggle.is-open .nav-toggle__icon::before{
+  top: 0;
+  transform: rotate(45deg);
+}
+.nav-toggle.is-open .nav-toggle__icon::after{
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* Ajustes mobile */
+@media (max-width: 900px){
+  .nav-toggle{ display: inline-flex; }
+
+  /* Evita “líneas” raras en header en móvil */
+  .header{
+    border-bottom-color: rgba(255,255,255,.06);
+  }
+
+  /* Nav como panel desplegable */
+  .nav{
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    top: 72px; /* bajo el header */
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(12,12,12,.88);
+    border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 50px rgba(0,0,0,.55);
+
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+    z-index: 999;
+  }
+
+  .nav.nav--open{
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav__link{
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.04);
+  }
+  .nav__link:hover{
+    background: rgba(255,255,255,.07);
+  }
+
+  /* Botones dentro del panel */
+  .nav .btn{
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ===========================
+   FLOATING SOCIAL BUTTONS
+=========================== */
+
+.social-fabs{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  gap: 12px;
+  z-index: 2000;
+}
+
+.fab{
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(12,12,12,.55);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.45);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.fab:hover{ transform: translateY(-2px); }
+
+/* MUY IMPORTANTE: limitar SVG */
+.social-fabs svg{
+  width: 22px !important;
+  height: 22px !important;
+  display: block;
+  fill: #fff;
+}
+
+/* WhatsApp verde */
+.fab--wa{
+  background: rgba(37, 211, 102, .92);
+  border-color: rgba(37, 211, 102, .65);
+}
+
+/* Instagram gradiente */
+.fab--ig{
+  background: radial-gradient(circle at 30% 110%, #fdf497 0, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  border-color: rgba(255,255,255,.22);
+}
+
+.lightbox__img{
+  transition: opacity .18s ease, transform .22s ease;
+}
+.lightbox__img.is-switching{
+  opacity: 0;
+  transform: scale(.985);
+}
+
+/* ===== Lightbox: transición suave next/prev ===== */
+#lightboxImg.lb-enter-next { animation: lbEnterNext .28s ease both; }
+#lightboxImg.lb-enter-prev { animation: lbEnterPrev .28s ease both; }
+
+@keyframes lbEnterNext {
+  from { opacity: 0; transform: translateX(28px) scale(.99); }
+  to   { opacity: 1; transform: translateX(0)    scale(1); }
+}
+@keyframes lbEnterPrev {
+  from { opacity: 0; transform: translateX(-28px) scale(.99); }
+  to   { opacity: 1; transform: translateX(0)     scale(1); }
+}
+
+/* Caption suave también */
+#lightboxCaption { transition: opacity .2s ease; }
+#lightboxCaption.is-fading { opacity: 0; }
+
+/* Respeta reduced motion */
+@media (prefers-reduced-motion: reduce){
+  #lightboxImg.lb-enter-next,
+  #lightboxImg.lb-enter-prev { animation: none !important; }
+  #lightboxCaption { transition: none !important; }
+}
+
+/* ===== Nav toggle (hamburguesa) ===== */
+.nav-toggle{
+  display:none;
+  margin-left:auto;
+  width:44px;
+  height:44px;
+  border-radius:14px;
+
+  /* paleta */
+  background: rgba(180,188,206,.30);              /* Silver suave */
+  border: 1px solid rgba(255,153,0,.28);          /* Naranja sutil */
+  box-shadow: 0 10px 26px rgba(12,36,68,.18);     /* Premium */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.nav-toggle:hover{
+  transform: translateY(-1px);
+  background: rgba(180,188,206,.42);
+  border-color: rgba(255,153,0,.40);
+  box-shadow: 0 14px 34px rgba(12,36,68,.22);
+}
+
+.nav-toggle span{
+  display:block;
+  width:18px;
+  height:2px;
+  background: rgba(12,36,68,.92); /* Navy (se ve bien sobre silver) */
+  border-radius:2px;
+}
+
+
+/* Tu franja “fantasma”: si borraste topbar, el header NO debe estar top:44px */
+.header{ top: 0 !important; }
+
+/* Mobile */
+@media (max-width: 980px){
+  .header__inner{
+    flex-direction: row !important;
+    align-items:center !important;
+    justify-content: space-between !important;
+  }
+
+  .nav-toggle{ display:flex; }
+
+  /* oculta nav en móvil hasta abrir */
+  .nav{ display:none; width:100%; }
+
+  .nav.is-open{
+    display:block;
+    margin-top:10px;
+    padding:10px;
+    border-radius:16px;
+    background: rgba(0,0,0,.35);
+    border: 1px solid rgba(255,255,255,.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .nav ul{ flex-direction:column !important; gap:10px !important; }
+}
+
+/* Si te aparece esa “línea blanca”, normalmente es border-bottom o hr.
+   Esto mata separadores accidentales en el header mobile. */
+@media (max-width: 980px){
+  .header hr, .header .divider, .header .line, .header__inner::after{ display:none !important; }
+}
+
+.header__inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.nav-toggle{
+  margin-left:auto;
+}
+
+@media (min-width: 900px){
+  .nav-toggle{ display:none; }
+}
+
+@media (max-width: 899px){
+  .nav{
+    position: absolute;
+    top: 64px;
+    right: 16px;
+    left: 16px;
+
+    display: flex;                 /* 👈 NO display:none para poder animar */
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 18px;
+
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(12,36,68,.14);
+    box-shadow: 0 26px 70px rgba(12,36,68,.22); /* 👈 más premium */
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 999;
+
+    /* 👇 micro animación (fade + slide) */
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity .22s ease,
+      transform .28s cubic-bezier(.2,.9,.2,1),
+      visibility 0s linear .28s;
+    will-change: opacity, transform;
+  }
+
+  .nav.nav--open{
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity .22s ease,
+      transform .28s cubic-bezier(.2,.9,.2,1),
+      visibility 0s;
+  }
+
+  /* ✅ Links legibles dentro del dropdown (móvil) */
+  .nav__link{
+    color: var(--navy);
+    background: rgba(12,36,68,.06);
+    border: 1px solid rgba(12,36,68,.10);
+  }
+  .nav__link:hover{
+    background: rgba(255,153,0,.16);
+    color: var(--navy);
+    border-color: rgba(255,153,0,.35);
+  }
+
+  /* Botón "Cotizar" dentro del menú */
+  .nav__link--btn{
+    background: rgba(255,153,0,.12);
+    border-color: rgba(255,153,0,.28);
+    color: var(--navy);
+  }
+}
+
+/* Respeta reduced motion */
+@media (prefers-reduced-motion: reduce){
+  @media (max-width: 899px){
+    .nav{ transition: none !important; transform: none !important; }
+  }
+}
+
+.lightbox__img{
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: 18px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.lb-enter{ opacity: 0; transform: scale(.98); }
+.lb-enter.lb-enter-next{ transform: translateX(18px) scale(.98); }
+.lb-enter.lb-enter-prev{ transform: translateX(-18px) scale(.98); }
+
+.lightbox.is-open .lightbox__img{
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Lightbox ===== */
+.lightbox{
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: rgba(0,0,0,.72);
+  z-index: 9999;
+  padding: 24px;
+}
+
+.lightbox.is-open{ display: grid; }
+
+.lightbox__figure{
+  margin: 0;
+  width: min(920px, 92vw);
+  height: min(82vh, 820px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  justify-items: center;
+  position: relative;
+}
+
+.lightbox__img{
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.lightbox__img.is-loading{
+  opacity: 0;
+  transform: scale(.985);
+}
+
+.lightbox__caption{
+  color: rgba(255,255,255,.75);
+  font-size: 14px;
+  text-align: center;
+}
+
+.lightbox__close,
+.lightbox__prev,
+.lightbox__next{
+  position: absolute;
+  top: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(10,10,10,.55);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.lightbox__close{ right: 14px; font-size: 22px; line-height: 1; }
+.lightbox__prev{ left: 14px; top: 50%; transform: translateY(-50%); font-size: 34px; }
+.lightbox__next{ right: 14px; top: 50%; transform: translateY(-50%); font-size: 34px; }
+
+@media (max-width: 520px){
+  .lightbox{ padding: 14px; }
+  .lightbox__prev, .lightbox__next{ top: auto; bottom: 12px; transform: none; }
+  .lightbox__prev{ left: 12px; }
+  .lightbox__next{ right: 12px; }
+}
+
+.lightbox__figure{
+  width: min(1100px, 92vw);
+  max-height: 84vh;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.lightbox__img{
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 84vh;
+  object-fit: contain;
+}
+
+.lightbox__img{
+  transition: opacity .22s ease, transform .22s ease;
+  will-change: opacity, transform;
+}
+
+.lightbox__img.is-switching{
+  opacity: 0;
+  transform: scale(.985);
+}
+
+/* ---------- Lightbox (Galería) ---------- */
+.no-scroll {
+  overflow: hidden !important;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox__figure {
+  width: min(1200px, 92vw);
+  height: min(82vh, 860px);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox__img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain; /* <- CLAVE para que no quede “descuadrada” */
+  border-radius: 18px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.22s ease, transform 0.28s ease;
+  transform: translateZ(0);
+}
+
+.lightbox__img.is-switching {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.lightbox__img.is-next.is-switching {
+  transform: translateX(10px) scale(0.985);
+}
+.lightbox__img.is-prev.is-switching {
+  transform: translateX(-10px) scale(0.985);
+}
+
+.lightbox__caption {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.95rem;
+  text-align: center;
+  max-width: 80ch;
+}
+
+/* Botones */
+.lightbox__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  cursor: pointer;
+}
+
+.lightbox__prev,
+.lightbox__next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  cursor: pointer;
+}
+
+.lightbox__prev {
+  left: 18px;
+}
+.lightbox__next {
+  right: 18px;
+}
+
+/* Mobile: que no tape todo y quede centrado */
+@media (max-width: 520px) {
+  .lightbox {
+    padding: 12px;
+  }
+  .lightbox__img {
+    max-height: 74vh;
+    border-radius: 16px;
+  }
+  .lightbox__prev,
+  .lightbox__next {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* =========================
+   LIGHTBOX (mejorado + animación)
+   ========================= */
+
+/* El overlay debe bloquear clicks solo cuando está abierto */
+.lightbox[aria-hidden="true"]{
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.lightbox[aria-hidden="false"]{
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Centrado real del contenido */
+.lightbox{
+  display: grid;
+  place-items: center;
+}
+
+/* Que figure sea el “contenedor” real */
+.lightbox__figure{
+  width: min(1100px, 92vw);
+  max-height: 86vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  justify-items: center;
+  gap: 10px;
+}
+
+/* Imagen SIEMPRE encaja (sin descuadrarse en desktop/móvil) */
+.lightbox__img{
+  width: 100%;
+  max-width: 100%;
+  max-height: 78vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
+
+  /* transición suave */
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  transition: opacity .22s ease, transform .22s ease;
+  will-change: opacity, transform;
+}
+
+/* Estado durante cambio (antes de que cargue la nueva) */
+.lightbox__img.is-switching{
+  opacity: 0;
+  transform: translateX(var(--lb-dx, 0px)) scale(.985);
+}
+
+/* Flechas: asegurar que estén encima y sean clicables */
+.lightbox__prev,
+.lightbox__next,
+.lightbox__close{
+  z-index: 6;
+}
+
+/* (Opcional) Cursor tipo “zoom” en galería */
+.gallery__item{
+  cursor: zoom-in;
+}
+
+/* Accesibilidad: si el usuario pide menos movimiento, no animamos */
+@media (prefers-reduced-motion: reduce){
+  .lightbox__img{
+    transition: none !important;
+  }
+}
+
+.tabla-card__price{
+  display:inline-flex;
+  align-items:center;
+  padding:.35rem .6rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(185, 28, 28, .20);
+  color:#fff;
+  font-weight:700;
+  margin-top:.65rem;
+  width: fit-content;
+}
+
+/* --- Cards compactas --- */
+.tabla-card__body--compact{
+  padding: 14px 14px 16px;
+}
+
+.tabla-card__more{
+  margin-top: 10px;
+  font-size: .9rem;
+  opacity: .9;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tabla-card__more:hover{ opacity: 1; }
+
+/* --- Modal --- */
+.modal{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+
+  /* centrar modal */
+  align-items: center;
+  justify-content: center;
+
+  /* margen respirable (sirve para desktop y móvil) */
+  padding: 24px 14px;
+}
+.modal.is-open{ display: flex; }
+
+.modal__backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(12,36,68,.38); /* ✅ más suave que negro */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal__dialog{
+  position: relative;
+  width: min(960px, calc(100% - 28px));
+  margin: 0;
+  border-radius: 18px;
+
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+
+  /* ✅ Claro */
+  border: 1px solid rgba(12,36,68,.14);
+  background: transparent; 
+  color: var(--text);
+  box-shadow: none;
+  padding: 0;
+}
+
+.modal__close{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+
+  border: 1px solid rgba(12,36,68,.16);
+  background: rgba(180,188,206,.55); /* silver */
+  color: var(--navy);
+
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform .18s ease, background .18s ease;
+}
+.modal__close:hover{
+  transform: translateY(-1px);
+  background: rgba(180,188,206,.72);
+}
+
+.modal__content{
+  display:flex;
+  grid-template-columns: 1.3fr 1fr;
+  gap:0;
+  height: min(82vh, 720px);
+  align-items:stretch;
+}
+
+.modal__media{
+  background: rgba(0,0,0,.25);
+  min-height: 420px;
+}
+
+
+.modal__info{
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+}
+
+.modal__subtitle{
+  opacity: .85;
+  margin-top: 6px;
+}
+
+.modal__list{
+  margin: 14px 0 0;
+  padding-left: 18px;
+  line-height: 1.28;
+}
+.modal__list li{
+  margin: .22rem 0;
+}
+
+.modal__price{
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(185, 28, 28, .20);
+  color: #fff;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.modal__actions{
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap;
+
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+
+  padding: 14px 14px 16px;
+  background: rgba(248, 249, 250, 0.96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(180, 188, 206, 0.55);
+  box-shadow: 0 -10px 24px rgba(12, 36, 68, 0.12);
+}
+
+/* ✅ para que la lista no quede escondida bajo la barra */
+.modal__info{
+  min-height: 0;
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 110px; /* espacio real para la barra de botones */
+}
+
+@media (max-width: 860px){
+  .modal__content{
+    width: min(94vw, 520px);
+    max-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;        /* <- imagen arriba / contenido abajo */
+    overflow: hidden;   
+    padding-bottom: 0;                 /* <- el panel se recorta bien */
+    border-radius: 22px;
+    background: #F8F9FA;
+    box-shadow: 0 22px 60px rgba(0,0,0,.25);  /* <- premium */
+  }
+
+  .modal__media{
+    padding: 0;                          /* <- adiós “márgenes raros” */
+    background: transparent;
+    min-height: 0;
+  }
+
+  .modal__media img{
+    width: 100%;
+    height: auto;
+    display: block;                      /* <- evita comportamientos raros */
+    aspect-ratio: 4 / 3;                 /* <- consistente en móvil */
+    object-fit: cover;
+  }
+
+  .modal__info{
+    overflow: hidden;                      /* <- si el texto es largo, scrollea aquí */
+    padding: 16px 16px 18px;
+    
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal__dialog{
+    margin: 18px auto;
+  }
+}
+
+/* ===== Modal: scroll estable (FIX botones en móvil) ===== */
+.modal__dialog{
+  max-height: calc(100vh - 32px);
+}
+
+.modal__content{
+  max-height: calc(100vh - 32px);
+                 /* ✅ NO scrollear acá (evita bug) */
+}
+
+/* El scroll lo maneja SOLO el panel de info */
+.modal__info{
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+  min-height: 0;                      /* clave en layouts con grid/flex */
+}
+
+/* Botones siempre visibles, sin “forzar scroll” */
+.modal__actions{
+  margin-top: auto;                   /* empuja los botones al fondo */
+  position: sticky;
+  bottom: 0;
+}
+
+
+
+/* En desktop, mantiene layout 2 columnas pero con scroll controlado */
+@media (min-width: 861px){
+  .modal__content{
+    overflow: hidden;                 /* el scroll lo hace cada columna */
+  }
+  .modal__media,
+  .modal__info{
+    max-height: calc(100vh - 32px);
+    overflow: hidden;
+  }
+  .modal__media{
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+}
+
+/* ===== Animación premium: fade + zoom ===== */
+.modal{
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+
+.modal.is-open{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal__dialog{
+  transform: translateY(10px) scale(.985);
+  opacity: 0;
+  transition: transform .20s ease, opacity .20s ease;
+}
+
+.modal.is-open .modal__dialog{
+  transform: translateY(0) scale(1);
+}
+
+/* Respeta reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .modal, .modal__dialog{
+    transition: none !important;
+  }
+}
+
+/* --- Modal: foto grande y centrada --- */
+.modal__media{
+  display:flex;
+  aspect-ratio: 1/1;
+  align-items:center;
+  justify-content:center;
+  padding: 18px;
+}
+
+.modal__media img{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,6,23,.04);
+  width: 100%;
+  height: auto;
+  
+  object-fit: contain
+}
+
+
+@media (min-width: 861px){
+  .modal__content{
+    overflow: hidden; /* no scroll del contenedor completo */
+  }
+
+  .modal__media{
+    overflow: hidden; /* imagen fija */
+  }
+
+  .modal__info{
+    max-height: calc(100vh - 32px);
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* --- Animación modal premium --- */
+.modal{
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+
+.modal.is-open{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal__backdrop{
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+
+.modal.is-open .modal__backdrop{
+  opacity: 1;
+}
+
+.modal__dialog{
+  transform: translateY(14px) scale(.975);
+  opacity: 0;
+  transition: transform .26s cubic-bezier(.2,.9,.2,1), opacity .26s ease;
+}
+
+.modal.is-open .modal__dialog{
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .modal, .modal__backdrop, .modal__dialog{ transition:none !important; }
+}
+
+/* ====== THEME: Light polish (override) ====== */
+.topbar{
+  background: rgba(255,255,255,.70);
+  border-bottom: 1px solid rgba(15,23,42,.08);
+  backdrop-filter: blur(12px);
+}
+
+.header{
+  background: #0C2444;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+/* Navbar (desktop) */
+#siteNav .nav__link{
+  color: rgba(255,255,255,.92);
+}
+#siteNav .nav__link:hover{
+  background: rgba(255,255,255,.10);
+  color: #fff;
+  border-bottom: 2px solid transparent;
+}
+
+/* Navbar (mobile): forzar panel oscuro y links visibles */
+@media (max-width: 900px){
+  #siteNav.nav{
+    background: rgba(180,188,206,.92) !important; /* Gris Claro Plateado */
+    border: 1px solid rgba(12,36,68,.15); /* Azul Marino suave */
+    backdrop-filter: blur(12px);
+  }
+
+  #siteNav .nav__link{
+    color: #0C2444 !important; /* Azul Marino */
+    background: rgba(255,255,255,.45);
+  }
+  #siteNav .nav__link:hover{
+    background: rgba(157,130,181,.25); /* Lavanda suave */
+    color: #0C2444;
+  }
+  #siteNav .nav__link:hover{
+    background: rgba(255,255,255,.16);
+    color: #fff;
+  }
+}
+
+.btn{
+  border: 1px solid rgba(15,23,42,.12);
+  background: rgba(255,255,255,.78);
+  color: rgba(15,23,42,.92);
+}
+.btn:hover{
+  background: rgba(255,255,255,.92);
+  border-color: rgba(15,23,42,.18);
+}
+.btn--primary{
+  background: var(--accent);
+  color: #fff;
+  border-color: rgba(0,0,0,.05);
+  box-shadow: 0 12px 30px rgba(31,122,110,.25);
+}
+.btn--primary:hover{
+  background: var(--accent-2);
+}
+
+/* Cards claras */
+.card, .service, .quote, .form, .tabla-card, .infoCard{
+  background: rgba(255,255,255,.78);
+  border-color: rgba(15,23,42,.10);
+  box-shadow: 0 14px 40px rgba(2,6,23,.10);
+  color: var(--text);
+}
+
+/* --- FIXES CLAVE: textos que estaban en blanco --- */
+
+/* Nosotros: checklist */
+.checklist li{
+  color: var(--text);
+}
+.checklist li::before{
+  color: #0b0b0c; /* mantiene check oscuro */
+}
+
+/* Testimonios */
+.quote p{
+  color: var(--text);
+}
+.quote__meta{
+  color: var(--muted);
+}
+
+/* Tablas: listas y textos */
+.tabla-card__list{
+  color: var(--muted);
+}
+.tabla-card__meta{
+  color: var(--muted);
+}
+.tabla-card__title{
+  color: var(--text);
+}
+
+/* Contacto: labels e inputs (antes eran oscuros/blancos) */
+.form__label{
+  color: var(--muted);
+}
+
+.form__input:focus{
+  border-color: rgba(31,122,110,.35);
+  background: #ffffff;
+}
+.form__input::placeholder{
+  color: var(--muted2);
+}
+
+/* Select premium */
+select.form__input{
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance:none;
+  padding-right:44px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(12,36,68,.75) 50%),
+    linear-gradient(135deg, rgba(12,36,68,.75) 50%, transparent 50%),
+    linear-gradient(to right, rgba(12,36,68,.10), rgba(12,36,68,.10));
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 12px) 50%,
+    calc(100% - 38px) 50%;
+  background-size:6px 6px, 6px 6px, 1px 22px;
+  background-repeat:no-repeat;
+}
+
+.form__input, .form__textarea{
+  width:100%;
+  display:block;
+  border-radius:16px;
+  border:1px solid rgba(12,36,68,.16);
+  background: rgba(255,255,255,.94);
+  color: rgba(12,36,68,.92);
+  padding:10px 12px; /* menos alto */
+  outline:none;
+  transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease, background .18s ease;
+}
+
+.form__input::placeholder,
+.form__textarea::placeholder{
+  color: rgba(12,36,68,.45);
+}
+
+.form__input:focus,
+.form__textarea:focus{
+  border-color: rgba(255,153,0,.55);
+  box-shadow: 0 0 0 4px rgba(255,153,0,.18);
+  background:#fff;
+}
+
+/* Badges / precios: que no se vean “rojos” ni con texto blanco perdido */
+.badge, .badge-red{
+  background: rgba(255,255,255,.65);
+  border-color: rgba(15,23,42,.10);
+  color: rgba(15,23,42,.82);
+}
+
+.tabla-card__price, .modal__price{
+  background: rgba(31,122,110,.12);
+  border-color: rgba(31,122,110,.22);
+  color: rgba(15,23,42,.90);
+}
+
+/* Secciones con foto: overlay más neutro (sin tono rojo) */
+.section--photo::after{
+  background:
+    radial-gradient(1200px 700px at 20% 20%, rgba(31,122,110,.18), transparent 60%),
+    linear-gradient(to bottom, rgba(255,255,255,.35), rgba(245,246,247,.65));
+}
+
+/* Footer oscuro elegante (como referencia) */
+.footer{
+  background: rgba(2,6,23,.92);
+  border-top: 1px solid rgba(255,255,255,.10);
+}
+.footer, .footer *{
+  color: rgba(255,255,255,.88);
+}
+.footer .muted, .footer__list{
+  color: rgba(255,255,255,.70);
+}
+
+/* ✅ Fix mensajes / alertas en móvil */
+@media (max-width: 768px) {
+
+  .messages,
+  .alert,
+  .form-message,
+  #formMessage,
+  #successMessage,
+  #errorMessage {
+    max-width: 92vw !important;
+    width: fit-content !important;
+    box-sizing: border-box !important;
+    margin: 12px auto !important;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+    text-align: center !important;
+    word-break: break-word !important;
+  }
+
+  /* =========================
+   TOAST (Django messages)
+   ========================= */
+  .messages{
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 9999;
+
+    margin: 0 !important;
+    padding: 0;
+    list-style: none;
+
+    width: min(520px, calc(100vw - 36px));
+    display: grid;
+    gap: 10px;
+  }
+
+  .messages li{
+    background: rgba(15, 23, 42, 0.92); /* azul oscuro elegante */
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  /* Colores por tipo (Django tags: success, error, warning, info) */
+  .messages li.success{
+    border-color: rgba(34,197,94,.35);
+  }
+  .messages li.error{
+    border-color: rgba(239,68,68,.35);
+  }
+  .messages li.warning{
+    border-color: rgba(245,158,11,.35);
+  }
+  .messages li.info{
+    border-color: rgba(59,130,246,.35);
+  }
+
+  /* Mobile: que no tape la cabecera */
+  @media (max-width: 640px){
+    .messages{
+      top: 86px;
+      right: 12px;
+      width: calc(100vw - 24px);
+    }
+  }
+  .nav__menu {
+        background-color: #F8F9FA; /* Blanco humo */
+    }
+
+  .nav__menu .nav__link {
+        color: #0C2444; /* Azul marino */
+    }
+
+  .nav__menu .nav__link:hover {
+        color: #FF9900; /* Naranja mandarina */
+    }
+}
+
+/* ===== Overlay menú móvil (fade suave) ===== */
+.nav-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(12,36,68,.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+  z-index: 998; /* debajo del panel (999), encima del contenido */
+}
+
+body.nav-open .nav-overlay{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (min-width: 900px){
+  .nav-overlay{ display:none; }
+}
+
+/* Alinear botones sección tablas */
+.tablas-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Que ambos botones tengan mismo tamaño */
+.btn--same {
+    min-width: 150px;
+    text-align: center;
+}
+
+/* === FORCE: Modal Tablas CLARO (último override) === */
+.modal__dialog{
+  background: rgba(255,255,255,.96) !important;
+  border: 1px solid rgba(12,36,68,.14) !important;
+  box-shadow: 0 26px 70px rgba(12,36,68,.22) !important;
+  color: var(--text) !important;
+}
+.modal__backdrop{
+  background: rgba(12,36,68,.38) !important;
+}
+
+/* ===== Modal móvil: imagen grande + acciones fijas abajo ===== */
+@media (max-width: 860px){
+
+  .modal__dialog{
+    max-height: calc(100vh - 24px);
+    overflow: hidden;
+  }
+
+  /* En móvil el modal se vuelve columna y el scroll lo maneja el texto */
+  .modal__content{
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 24px);
+    overflow: hidden; /* clave: el contenedor NO scrollea */
+  }
+
+  /* Imagen más protagonista */
+  .modal__media{
+    flex: 0 0 auto;
+    padding: 14px 14px 0;
+    background: transparent;
+  }
+
+  .modal__media img{
+    width: 100%;
+    height: 38vh;         /* más grande */
+    max-height: 380px;    /* límite para pantallas altas */
+    object-fit: cover;    /* llena el espacio (se ve “más” la foto) */
+    border-radius: 14px;
+    display: block;
+  }
+
+  /* Texto scrolleable */
+  .modal__info{
+    flex: 1 1 auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 18px 110px; /* espacio para que no tape el footer */
+  }
+
+  /* Botones siempre visibles */
+  .modal__actions{
+    bottom: 0;
+    margin-top:auto;
+    padding: 12px 18px 16px;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(15,23,42,.10);
+    z-index: 5;
+  }
+  .modal__media img{ object-position: center; }
+}
+
+/* ==========================
+   FIX MODAL (MÓVIL): botones + imagen
+   Pegar al FINAL del main.css
+========================== */
+
+/* 1) Para que "margin-top:auto" funcione y los botones queden al fondo */
+.modal__info{
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 2) Barra de acciones siempre visible (sin "forzar scroll") */
+.modal__actions{
+  margin-top: auto;          /* empuja la barra hacia abajo */
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(248, 249, 250, 0.96); /* #F8F9FA con transparencia */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(180, 188, 206, 0.65); /* #B4BCCE */
+  padding: 12px 14px;
+  z-index: 5;
+}
+
+/* 3) Que el contenido NO quede tapado por los botones */
+.modal__list{
+  padding-bottom: 10px;
+}
+
+/* 4) Ajustes finos de imagen y layout en móvil */
+@media (max-width: 860px){
+  .modal__dialog{
+    max-height: 92vh;
+  }
+
+  /* que el modal no se corte por dentro */
+  .modal__content{
+    overflow: hidden;
+  }
+
+  /* caja de imagen más limpia y simétrica */
+  .modal__media{
+    padding: 12px;
+  }
+
+  /* imagen más grande y “pro” (llena, sin verse chica) */
+  .modal__media img{
+    width: 100%;
+    max-width: none;
+    height: 38vh;        /* súbelo a 42vh si la quieres aún más grande */
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+  }
+
+  /* botones parejitos */
+  .modal__actions .btn{
+    flex: 1;
+  }
+}
+
+/* =========================================================
+   MODAL TABLAS – FIX FINAL (pegar al FINAL del main.css)
+   Objetivo:
+   - Un solo scroll (solo .modal__info)
+   - Botones siempre visibles (sticky bottom)
+   - Imagen más grande + sin “borde raro” en móvil
+========================================================= */
+
+#catalogoModal.modal{
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  padding: 18px 12px;
+}
+#catalogoModal.modal.is-open{ display: flex; }
+
+#catalogoModal .modal__backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(12,36,68,.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#catalogoModal .modal__dialog{
+  position: relative;
+  width: min(980px, calc(100% - 24px));
+  margin: auto;
+  border-radius: 22px;
+  background: rgba(255,255,255,.96);
+  border: 1px solid rgba(12,36,68,.14);
+  box-shadow: 0 26px 70px rgba(12,36,68,.22);
+  overflow: hidden;                  /* CLAVE: recorta bien el contenido */
+  max-height: calc(100dvh - 24px);   /* d(vh) mejor en móvil */
+}
+
+#catalogoModal .modal__close{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(12,36,68,.16);
+  background: rgba(180,188,206,.55);
+  color: #0C2444;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* Layout base */
+#catalogoModal .modal__content{
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  height: min(82dvh, 720px);
+  overflow: hidden;      /* CLAVE: el contenedor NO scrollea */
+}
+
+/* Media (imagen) */
+#catalogoModal .modal__media{
+  background: #f2f4f7;   /* fondo neutro */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#catalogoModal .modal__media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* se ve grande y “premium” */
+  display: block;
+}
+
+/* Info (único scroll) */
+#catalogoModal .modal__info{
+  display: flex;
+  flex-direction: column;
+  min-height: 0;         /* CLAVE para que overflow funcione en grid */
+  overflow: hidden;        /* ✅ aquí va el scroll */
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 18px 12px;
+  color: #0C2444;
+}
+
+/* Lista más limpia */
+#catalogoModal .modal__list{
+  margin: 12px 0 0;
+  padding-left: 20px;
+  line-height: 1.35;
+}
+#catalogoModal .modal__list li{ margin: .25rem 0; }
+
+/* Precio */
+#catalogoModal .modal__price{
+  margin-top: 12px;
+  width: fit-content;
+  padding: .45rem .75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(12,36,68,.14);
+  background: rgba(180,188,206,.35);
+  color: #0C2444;
+  font-weight: 800;
+}
+
+/* Barra de acciones sticky (SIEMPRE visible) */
+#catalogoModal .modal__actions{
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+
+  display: flex;
+  gap: 10px;
+  padding: 12px 0 14px;
+
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(12,36,68,.10);
+}
+
+/* Botones bien proporcionados */
+#catalogoModal .modal__actions .btn{
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 860px){
+  #catalogoModal .modal__content{
+    grid-template-columns: 1fr;
+    grid-template-rows: 44vh 1fr;   /* imagen GRANDE arriba */
+    height: min(92dvh, 760px);
+  }
+
+  #catalogoModal .modal__media img{
+    object-fit: cover;
+  }
+
+  #catalogoModal .modal__info{
+    padding: 16px 16px 10px;
+  }
+
+  /* En móvil los botones quedan 2 columnas iguales */
+  #catalogoModal .modal__actions{
+    padding: 12px 16px 16px;
+    margin-left: -16px;   /* para que el sticky “pegue” al borde */
+    margin-right: -16px;
+  }
+}
+
+/* ============================
+   FIX FINAL: MODAL TABLAS (MÓVIL + DESKTOP)
+   (Pegar al FINAL del main.css)
+============================ */
+
+/* Overlay + centrado */
+.modal{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;              /* el JS lo prende con .is-open o style */
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(12, 36, 68, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Si tu JS usa una clase para abrir, deja esto */
+.modal.is-open{ display: flex; }
+
+/* Caja principal */
+.modal__dialog{
+  width: min(980px, 96vw);
+  max-height: 92vh;
+  overflow: hidden;           /* IMPORTANTÍSIMO: evita “cortes raros” */
+  border-radius: 22px;
+  background: #F8F9FA;
+  box-shadow: 0 18px 55px rgba(12, 36, 68, 0.28);
+  position: relative;
+}
+
+/* Layout interno */
+.modal__content{
+  display: flex;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+
+
+/* Columna imagen */
+.modal__media{
+  flex: 1.15;
+  padding: 18px;
+  background: #EEF1F6;
+  box-sizing: border-box;
+}
+
+.modal__img{
+  width: 100%;
+  height: 100%;
+  max-height: 38vh;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+/* Columna info */
+.modal__info{
+  flex: 0.85;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 92vh;           /* clave para que sticky funcione bien */
+  background: #F8F9FA;
+}
+
+/* Botón cerrar */
+.modal__close{
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 188, 206, 0.8);
+  background: rgba(248, 249, 250, 0.92);
+  cursor: pointer;
+}
+
+/* Zona scrolleable REAL (solo el contenido, no los botones) */
+.modal__title,
+.modal__meta{
+  padding: 18px 18px 0 18px;
+}
+
+.modal__list{
+  padding: 10px 18px 0 34px;
+  margin: 0;
+  overflow: auto;             /* ✅ el scroll ocurre aquí */
+  flex: 1;                    /* ✅ ocupa el espacio disponible */
+}
+
+.modal__price{
+  padding: 12px 18px 10px 18px;
+}
+
+/* Barra de acciones SIEMPRE visible (no se “pierde”) */
+.modal__actions{
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(248, 249, 250, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(180, 188, 206, 0.65);
+}
+
+/* Botones cuadran y no se cortan */
+.modal__actions .btn{
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========= MÓVIL ========= */
+@media (max-width: 860px){
+  .modal__dialog{
+    width: min(430px, 92vw);
+    max-height: 90vh;
+  }
+
+  .modal__content{
+    flex-direction: column;
+  }
+
+  .modal__media{
+    flex: 0 0 auto;
+    padding: 14px;
+  }
+
+  .modal__img{
+    max-height: 38vh;          /* ✅ imagen más grande que antes */
+    border-radius: 18px;
+  }
+
+  .modal__info{
+    max-height: calc(90vh - 38vh);
+  }
+
+  .modal__actions{
+    padding: 12px 14px;
+  }
+}
+
+/* ✅ Bloqueo real del scroll del documento cuando modal está abierto */
+body.modal-open{
+  overflow: hidden !important;
+}
+
+/* ✅ El overlay no debe scrollear */
+.modal{
+  overflow: hidden;
+}
+
+/* ✅ El que scrollea ES el panel de info (si hay mucho contenido) */
+.modal__info{
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ✅ El contenedor del modal recorta y evita que “escape” el scroll */
+.modal__dialog{
+  overflow: hidden;
+}
+
+/* ===========================
+   FIX DEFINITIVO: MODAL CATÁLOGO (mobile + desktop)
+   Pegar al FINAL del main.css
+   =========================== */
+
+.modal.modal--catalogo {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+
+  background: rgba(12, 36, 68, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.modal.modal--catalogo.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal--catalogo .modal__dialog {
+  width: min(1100px, 96vw);
+  max-height: min(720px, calc(100vh - 48px));
+  border-radius: 26px;
+  overflow: hidden;            /* CLAVE: que no scrollee el dialog */
+  background: #F8F9FA;
+  box-shadow: 0 18px 60px rgba(0,0,0,.25);
+  border: 1px solid rgba(180,188,206,.45);
+}
+
+.modal--catalogo .modal__content {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  background: #F8F9FA;
+  overflow: hidden;            /* CLAVE */
+}
+
+.modal--catalogo .modal__media {
+  background: #E9EDF4;
+  overflow: hidden;
+}
+
+.modal--catalogo .modal__media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;           /* que se vea “más” y sin bordes raros */
+  object-position: center;
+}
+
+.modal--catalogo .modal__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px 22px 18px;
+  overflow: hidden;            /* CLAVE: el scroll vive en .modal__body */
+  background: #F8F9FA;
+}
+
+.modal--catalogo .modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(180,188,206,.65);
+  background: rgba(248,249,250,.92);
+  color: #0C2444;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.modal--catalogo .modal__title {
+  margin: 54px 0 6px;          /* deja espacio al botón X */
+  color: #0C2444;
+}
+
+.modal--catalogo .modal__subtitle {
+  margin: 0 0 12px;
+  color: rgba(12, 36, 68, .75);
+}
+
+.modal--catalogo .modal__body {
+  flex: 1 1 auto;
+  overflow-y: auto;            /* CLAVE: este es el único scroll */
+  padding-right: 6px;
+  -webkit-overflow-scrolling: touch;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  padding-right: 6px; /* para que no se pegue al scrollbar */
+}
+
+.modal--catalogo .modal__list {
+  margin: 0 0 12px;
+}
+
+.modal--catalogo .modal__price {
+  margin-top: 8px;
+}
+
+.modal--catalogo .modal__actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 12px;
+
+  margin-top: 14px;
+  padding-top: 14px;
+
+  background: rgba(248, 249, 250, 0.96);
+  border-top: 1px solid rgba(180,188,206,.55);
+
+  position: sticky;            /* CLAVE: ahora sí se pega */
+  bottom: 0;
+  z-index: 10;                 /* CLAVE: que no “desaparezca” */
+}
+
+.modal--catalogo .modal__actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ====== Mobile ====== */
+@media (max-width: 860px) {
+  .modal--catalogo .modal__dialog {
+    width: min(520px, 94vw);
+    max-height: calc(100vh - 28px);
+    border-radius: 26px;
+    overflow: hidden;
+  }
+
+  .modal--catalogo .modal__content {
+    grid-template-columns: 1fr;
+    grid-template-rows: 44vh 1fr; /* foto grande arriba */
+  }
+
+  .modal--catalogo .modal__media img {
+    object-fit: cover;          /* foto grande y “rica” */
+  }
+
+  .modal--catalogo .modal__info {
+    padding: 18px 18px 14px;
+  }
+
+  .modal--catalogo .modal__title {
+    margin-top: 52px;
+  }
+}
+
+/* ================= MODAL CATALOGO (FIX ANDROID SCROLL) ================= */
+
+.modal__info{
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+
+
+.modal__content{
+  width: min(1000px, 94vw);
+  max-height: calc(100vh - 32px);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr auto; /* acciones abajo */
+  overflow: hidden;
+  border-radius: 22px;
+  background: #F8F9FA;
+  box-shadow: 0 22px 60px rgba(0,0,0,.25);
+}
+
+/* Imagen */
+.modal__media{
+  grid-column: 1;
+  grid-row: 1 / span 2; /* ocupa alto completo incluyendo acciones */
+  overflow: hidden;
+  background: transparent;
+}
+
+.modal__media img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Info (solo aquí hay scroll) */
+.modal__info{
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+  min-height: 0;
+  padding: 18px 18px 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Acciones fijas abajo (NO sticky, NO bug) */
+.modal__actions{
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  gap: 10px;
+  padding: 12px 18px 16px;
+  background: rgba(248, 249, 250, 0.96);
+  border-top: 1px solid rgba(180,188,206,.55);
+}
+
+/* Botones: nunca se cortan */
+.modal__actions .btn{
+  flex: 1;
+  min-width: 0;
+}
+
+/* Mobile */
+@media (max-width: 860px){
+  .modal__content{
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    width: min(94vw, 520px);
+    max-height: 92vh;
+  }
+
+  .modal__media{
+    grid-column: 1;
+    grid-row: 1;
+    max-height: 38vh;
+  }
+
+  .modal__media img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .modal__info{
+    grid-column: 1;
+    grid-row: 2;
+    padding: 16px;
+  }
+
+  .modal__actions{
+    grid-column: 1;
+    grid-row: 3;
+    padding: 12px 16px 16px;
+  }
+
+  
+
+}
+
+/* === FIX: Modal en móvil (Android) - imagen ocupa todo el ancho === */
+@media (max-width: 860px) {
+
+  /* Asegura que el modal recorte bien y nada “se salga” */
+  .modal__content{
+    overflow: hidden;
+    border-radius: 24px;
+  }
+
+  /* Quita cualquier padding/margen que esté dejando la franja a la derecha */
+  .modal__media{
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    background: transparent;
+  }
+
+  /* La imagen ahora llena el ancho real del modal (sin max-width raro) */
+  .modal__media img{
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+
+    /* Para que se vea “pro”, llena el área sin deformar */
+    object-fit: cover;
+
+    /* redondeo solo arriba, como corresponde */
+    border-radius: 24px 24px 0 0;
+  }
+
+  /* El botón cerrar no debe “reservar espacio” (solo flota encima) */
+  .modal__close{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 20;
+  }
+}
+/* =========================
+   FIX MODAL (MÓVIL): quitar “hueco” bajo la imagen
+   y subir contenido (título / subtítulo / lista)
+   ========================= */
+@media (max-width: 860px) {
+
+  /* Asegura layout 1 columna */
+  .modal__content{
+    grid-template-columns: 1fr !important;
+  }
+  
+
+  /* El hueco normalmente viene de min-height + padding + img con height:auto */
+  .modal__media{
+    padding: 0 !important;
+    min-height: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Haz que la imagen “mande” y ocupe ese espacio */
+  .modal__media img{
+    display: block !important;
+    width: 100% !important;
+
+    /* esto hace que NO quede aire: la imagen ocupa un alto “bonito” */
+    height: min(42vh, 360px) !important;
+
+    object-fit: cover !important;
+    border-radius: 18px 18px 0 0 !important;
+  }
+
+  /* Subimos el contenido */
+  .modal__info{
+    padding-top: 12px !important;
+    padding: 28px;
+    overflow: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    min-height: 0;
+  }
+
+  /* Reduce separación extra */
+  #catalogoModalTitle{
+    margin: 0 0 10px !important;
+  }
+
+  #catalogoModalSubtitle{
+    margin: 0 0 12px !important;
+  }
+}
+
+.map_glass{
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(10, 30, 60, .18);
+}
+
+
+
+/* Info (único scroll) */
+#catalogoModal .modal__info{
+  display: flex;
+  flex-direction: column;
+  min-height: 0;         /* CLAVE para que overflow funcione en grid */
+  overflow: auto;        /* ✅ aquí va el scroll */
+  -webkit-overflow-scrolling: touch;
+  color: #0C2444;
+}
+
+/* ===== Validación de formulario (errores) ===== */
+.field-error{
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #d93025; /* rojo */
+}
+
+/* bordes en rojo si está inválido y ya intentaron enviar */
+/* ===== Validación premium (no muestra rojo hasta intentar enviar) ===== */
+#quoteForm .field__error{
+  display:none;
+  margin-top:6px;
+  font-size:12px;
+  color:#c0392b;
+  font-weight:600;
+}
+
+#quoteForm.was-validated .field__error.is-visible{
+  display:block;
+}
+
+#quoteForm.was-validated input:invalid,
+#quoteForm.was-validated select:invalid,
+#quoteForm.was-validated textarea:invalid{
+  border-color:#e74c3c !important;
+  box-shadow: 0 0 0 3px rgba(231,76,60,.12);
+}
+
+#quoteForm.was-validated input:valid,
+#quoteForm.was-validated select:valid,
+#quoteForm.was-validated textarea:valid{
+  border-color: rgba(15, 23, 42, .18);
+  box-shadow:none;
+}
+
+/* ===== Select más estético ===== */
+#quoteForm select{
+  -webkit-appearance: none;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #0B2A4A 50%),
+    linear-gradient(135deg, #0B2A4A 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 3px),
+    calc(100% - 12px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+/* ====== Form validation UI ====== */
+.form__error{
+  display:block;
+  margin-top:6px;
+  font-size:12px;
+  color:#c0392b;
+  line-height:1.25;
+}
+
+.form__hint{
+  display:block;
+  margin-top:6px;
+  font-size:12px;
+  color:rgba(15,23,42,.65);
+}
+
+.is-invalid{
+  border-color:#c0392b !important;
+  box-shadow: 0 0 0 4px rgba(192,57,43,.12) !important;
+}
+
+.form__select{
+  -webkit-appearance:none;
+  appearance:none;
+  background-image: linear-gradient(45deg, transparent 50%, rgba(15,23,42,.65) 50%),
+                    linear-gradient(135deg, rgba(15,23,42,.65) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat:no-repeat;
+  padding-right:42px;
+}
+
+/* ===== Form premium (select) ===== */
+.form__select,
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  width: 100%;
+  padding: 12px 44px 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background-color: rgba(255, 255, 255, 0.92);
+
+  font: inherit;
+  color: #0f172a;
+  outline: none;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #0b2a4a 50%),
+    linear-gradient(135deg, #0b2a4a 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) calc(50% - 3px),
+    calc(100% - 16px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.form__select:focus,
+select:focus {
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+}
+
+/* ===== Form premium (select) ===== */
+.form__select,
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  width: 100%;
+  padding: 12px 44px 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background-color: rgba(255, 255, 255, 0.92);
+
+  font: inherit;
+  color: #0f172a;
+  outline: none;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #0b2a4a 50%),
+    linear-gradient(135deg, #0b2a4a 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) calc(50% - 3px),
+    calc(100% - 16px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.form__select:focus,
+select:focus {
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+}
+
+/* ===== Fix mapa (evita espacio/gap raro) ===== */
+
+
+.contact__map iframe{
+  display:block;
+  width:100%;
+  border:0;
+}
+
+.contact__map {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* ===== Select premium ===== */
+#quoteForm select{
+  appearance:none;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  padding-right:44px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #0B2A4A 50%),
+    linear-gradient(135deg, #0B2A4A 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 12px) 50%;
+  background-size:6px 6px, 6px 6px;
+  background-repeat:no-repeat;
+}
+
+/* =========================
+   MAPA: evitar espacio fantasma y encuadrar
+   ========================= */
+.contact__map iframe,
+.map iframe,
+.contact-map iframe{
+  display: block;          /* <- mata el gap inferior */
+  width: 100%;
+  height: 575px;           /* ajusta si quieres 280/300 */
+  border: 0;
+  border-radius: 16px;
+}
+
+.contact__map,
+.map,
+.contact-map{
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+/* =========================
+   FORM PREMIUM (CONTACTO)
+   Pegar al FINAL del main.css
+   ========================= */
+
+.form {
+  width: 100%;
+}
+
+.form__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.form__field--full {
+  grid-column: 1 / -1;
+}
+
+.form__label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0 0 6px;
+  color: #0B2A4A; /* azul marca */
+}
+
+.form__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 42, 74, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0B2A4A;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.form__input::placeholder {
+  color: rgba(11, 42, 74, 0.45);
+}
+
+.form__input:focus {
+  border-color: rgba(245, 158, 11, 0.65); /* amarillo */
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+  background: #fff;
+}
+
+/* Select más lindo */
+.form__select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 42px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(11, 42, 74, 0.7) 50%),
+    linear-gradient(135deg, rgba(11, 42, 74, 0.7) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 12px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+
+.form__hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(11, 42, 74, 0.55);
+}
+
+/* Errores bonitos (rojo) */
+.form__error {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #C0392B;
+  min-height: 16px; /* para que no salte el layout */
+}
+
+/* Estado inválido (cuando JS agrega clase o tu sistema marca campo) */
+.is-invalid,
+.form__input.is-invalid {
+  border-color: rgba(192, 57, 43, 0.75) !important;
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.12) !important;
+}
+
+/* Botón */
+.form__actions {
+  margin-top: 6px;
+}
+
+.btn.btn--primary,
+.btn.btn--primary:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 800;
+  background: #F59E0B;   /* amarillo */
+  color: #0B2A4A;        /* azul */
+  box-shadow: 0 10px 24px rgba(11, 42, 74, 0.18);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+
+.btn.btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(11, 42, 74, 0.22);
+  filter: brightness(0.98);
+}
+
+/* IFRAME MAPA: quita el espacio raro abajo */
+.contact__map iframe,
+.map iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+/* Reduce altura visual del formulario */
+.form__textarea,
+textarea#id_message{
+  min-height: 110px;
+  height: 110px;
+  resize: vertical;
+}
+
+/* Opcional: reduce un poco el padding del card para que no se vea gigante */
+.form--premium{
+  padding: 14px;
+}
+
+/* =========================================
+   FIX CONTACTO (DESKTOP): izquierda + form y mapa alineados
+   Pegar al FINAL del main.css
+========================================= */
+
+/* La grilla REAL debe ser .contact (porque tu HTML no usa .contact__grid) */
+#contacto .contact{
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  grid-template-areas:
+    "left form"
+    "map  form";
+  gap: 16px;
+  align-items: start;
+}
+
+/* Asignación de áreas */
+#contacto .contact__left{ grid-area: left; }
+#contacto .contact__right{ grid-area: form; }
+#contacto .contact__map{ grid-area: map; }
+
+/* Que el mapa NO se “despegue” raro */
+#contacto .contact__map{ margin-top: 0; }
+
+/* El wrapper del form no debe crear “caja extra” */
+#contacto .contact__right{
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Responsive: todo apilado como corresponde */
+@media (max-width: 840px){
+  #contacto .contact{
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "form"
+      "map";
+  }
+}

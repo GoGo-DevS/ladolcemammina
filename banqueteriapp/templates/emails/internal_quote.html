@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <meta name="x-apple-disable-message-reformatting">
+    <title>Nueva cotización</title>
+  </head>
+
+  <body style="margin:0; padding:0; background:#eef2f7; font-family:Arial, Helvetica, sans-serif; color:#0f172a;">
+    <!-- Wrapper -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f7; padding:28px 12px;">
+      <tr>
+        <td align="center">
+
+          <!-- Logo -->
+          <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px; width:100%; margin:0 auto;">
+            <tr>
+              <td align="center" style="padding:0 0 14px 0;">
+                <img src="cid:logo" alt="La Dolce Mammina" width="92" style="display:block; border:0; outline:none; text-decoration:none;">
+              </td>
+            </tr>
+          </table>
+
+          <!-- Card -->
+          <table role="presentation" width="640" cellpadding="0" cellspacing="0"
+                 style="max-width:640px; width:100%; background:#ffffff; border:1px solid #dbe3ef; border-radius:18px; overflow:hidden; box-shadow:0 10px 28px rgba(15,23,42,.10);">
+
+            <!-- Header -->
+            <tr>
+              <td style="background:#0B2A4A; padding:18px 20px;">
+                <div style="color:#ffffff; font-size:18px; font-weight:700; line-height:1.2;">
+                  Nueva cotización recibida
+                </div>
+                <div style="margin-top:6px; color:rgba(255,255,255,.85); font-size:13px; line-height:1.4;">
+                  {{ subject }}
+                </div>
+
+                <!-- Accent line -->
+                <div style="height:4px; margin-top:12px; background:#F59E0B; border-radius:999px;"></div>
+              </td>
+            </tr>
+
+            <!-- Body -->
+            <tr>
+              <td style="padding:18px 20px;">
+
+                <!-- Data table -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; color:#475569; width:180px; font-size:13px;">Nombre</td>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; font-size:14px; font-weight:600;">{{ cd.name }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; color:#475569; font-size:13px;">Email</td>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; font-size:14px;">{{ cd.email }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; color:#475569; font-size:13px;">Teléfono</td>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; font-size:14px;">{{ cd.phone }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; color:#475569; font-size:13px;">Tipo de evento</td>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; font-size:14px;">{{ cd.event_type }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; color:#475569; font-size:13px;">Fecha</td>
+                    <td style="padding:10px 0; border-bottom:1px solid #e6edf7; font-size:14px;">{{ cd.date }}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 0; color:#475569; font-size:13px;">N° invitados</td>
+                    <td style="padding:10px 0; font-size:14px;">{{ cd.guests }}</td>
+                  </tr>
+                </table>
+
+                <!-- Message -->
+                <div style="margin-top:16px; color:#0B2A4A; font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:700;">
+                  Mensaje
+                </div>
+                <div style="margin-top:8px; background:#f6f8fc; border:1px solid #dbe3ef; border-radius:14px; padding:14px; color:#0f172a; font-size:14px; line-height:1.6; white-space:pre-wrap;">
+                  {{ cd.message }}
+                </div>
+
+                <div style="margin-top:14px; color:#64748b; font-size:12px; line-height:1.5;">
+                  Tip: responde este correo y te quedará como destinatario el cliente (Reply-To).
+                </div>
+
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="background:#0B2A4A; padding:12px 20px; color:rgba(255,255,255,.80); font-size:12px;">
+                La Dolce Mammina • Solicitud desde el sitio web
+              </td>
+            </tr>
+
+          </table>
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

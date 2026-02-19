@@ -1,0 +1,580 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Inicio | Banquetería{% endblock %}
+
+{% block content %}
+  
+<!-- HERO -->
+<section class="hero section--photo" style="--bg-image:url('{% static 'img/galeria/g10.jpg' %}');">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="badge">
+        <span class="badge__item badge__item--m">Matrimonios</span>
+        <span class="badge__item badge__item--e">Empresas</span>
+        <span class="badge__item badge__item--c">Celebraciones</span>
+      </p>
+      <h1 class="hero__title">
+        El gusto de hacer tu evento
+        <span class="accent">inolvidable</span>
+      </h1>
+      <p class="hero__subtitle">
+       Banquetería profesional con una propuesta integral: comida, montaje, personal y detalles que elevan la experiencia.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#contacto">Cotizar ahora</a>
+        <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat">
+          <div class="stat__num">+100</div>
+          <div class="stat__label">eventos realizados</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">5★</div>
+          <div class="stat__label">opiniones destacadas</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">24h</div>
+          <div class="stat__label">respuesta promedio</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__media card hero-media">
+      <div class="hero-media__bg" aria-hidden="true">
+        <video class="hero-media__video" autoplay muted loop playsinline preload="metadata"
+              poster="{% static 'img/galeria/g04.jpg' %}">
+          <source src="{% static 'video/hero0.mp4' %}" type="video/mp4">
+          <!-- opcional -->
+          <!-- <source src="{% static 'video/hero.webm' %}" type="video/webm"> -->
+        </video>
+        <div class="hero-media__overlay"></div>
+      </div>
+
+      <div class="mini card hero-media__content">
+        <strong>Servicio a domicilio</strong><br/>
+        Montaje, atención y experiencia completa.
+        <a class="btn btn--pill" href="#contacto">Agendar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="section section--photo" id="nosotros" style="--bg-image:url('{% static 'img/galeria/g06.jpg' %}');">
+  <div class="container split">
+    <div class="split__left">
+      <h2 class="section__title">Una propuesta integral, sin estrés</h2>
+      <p class="section__lead">
+        Nos encargamos de lo importante: sabor, presentación y un equipo que se nota.
+        Tú solo disfrutas el momento.
+      </p>
+
+      <ul class="checklist">
+        <li>Menús personalizados según tu evento.</li>
+        <li>Montaje profesional (mesas, sillas, loza).</li>
+        <li>Garzones y bartender con experiencia.</li>
+        <li>Timing y coordinación para que todo fluya.</li>
+      </ul>
+
+      <div class="inlineCTA">
+        <a class="btn btn--primary" href="#contacto">Quiero cotizar</a>
+        <span class="muted">o revisa la <a class="link" href="#galeria">galería</a></span>
+      </div>
+    </div>
+
+    <div class="split__right">
+      <div class="card card--soft">
+        <h3 class="card__title">Misión</h3>
+        <p class="muted">
+          Rescatar sabores clásicos y combinarlos con excelencia en servicio, calidad e innovación,
+          entregando una experiencia completa.
+        </p>
+      </div>
+      <div class="card card--soft">
+        <h3 class="card__title">Enfoque</h3>
+        <p class="muted">
+          Detalles bien cuidados: presentación, limpieza, orden y un trato cercano que se siente profesional.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section section--photo" id="servicios" style="--bg-image:url('{% static 'img/galeria/g10.jpg' %}');">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Servicios principales</h2>
+      <p class="section__lead">Elige lo que necesitas. Nosotros lo hacemos calzar perfecto.</p>
+    </div>
+
+    <div class="cards">
+      <article class="service">
+        <div class="icon">🍽️</div>
+        <h3>Banquetería & Catering</h3>
+        <p class="muted">
+          Matrimonios, cumpleaños, bautizos, graduaciones, coffee break y eventos de empresa.
+        </p>
+        <ul class="mini">
+          <li>Menús a medida</li>
+          <li>Opciones vegetarianas</li>
+          <li>Presentación premium</li>
+        </ul>
+      </article>
+
+      <article class="service">
+        <div class="icon">🍸</div>
+        <h3>Bartender & Garzones</h3>
+        <p class="muted">
+          Servicio a domicilio con equipo capacitado: barra, reposición y atención impecable.
+        </p>
+        <ul class="mini">
+          <li>Barra moderna</li>
+          <li>Servicio continuo</li>
+          <li>Protocolos y timing</li>
+        </ul>
+      </article>
+
+      <article class="service">
+        <div class="icon">🍷</div>
+        <h3>Arriendo de Vajilla</h3>
+        <p class="muted">
+          Loza, cristalería, cubiertos y accesorios para que el montaje se vea “de evento”.
+        </p>
+        <ul class="mini">
+          <li>Diseños y calidades</li>
+          <li>Inventario completo</li>
+          <li>Entrega coordinada</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="center">
+      <a class="btn btn--ghost" href="#contacto">Pedir una propuesta</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--video-break">
+  <video autoplay muted loop playsinline>
+    <source src="{% static 'video/video_tablas.mp4' %}" type="video/mp4">
+  </video>
+
+  <div class="video-overlay">
+    <h2>Sabores que se comparten</h2>
+    <p>Cada tabla está pensada para sorprender.</p>
+  </div>
+</section>
+
+<!-- TABLAS -->
+<section class="section section--photo section--photo-tablas" id="tablas" style="--bg-image:url('{% static 'img/galeria/g06.jpg' %}');">
+
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Tablas de charcutería</h2>
+      <p class="section__lead">Listas para compartir: perfectas para celebraciones, eventos y pedidos especiales.</p>
+    </div>
+
+    <div class="badge-red">📌 Agenda tu pedido por WhatsApp o desde el formulario</div>
+
+    <!-- ✅ Data-driven -->
+    {% for categoria in catalogo %}
+      <div style="margin-top:22px;">
+        <h3 class="section__title" style="font-size:1.25rem; margin-bottom:12px;">
+          {{ categoria.titulo }}
+        </h3>
+
+        <div class="tablas__grid" style="margin-top:14px;">
+
+          {% for item in categoria.items %}
+            <article class="tabla-card"
+                    role="button"
+                    tabindex="0"
+                    data-modal-open="catalogo"
+                    data-img="{% static item.img %}"
+                    data-title="{{ item.nombre|escape }}"
+                    data-subtitle="{% if item.subtitulo %}{{ item.subtitulo|escape }}{% elif item.detalle %}{{ item.detalle|escape }}{% endif %}"
+                    data-price="{% if item.precio %}{{ item.precio|escape }}{% endif %}"
+                    data-desc="{% if item.descripcion %}{% for li in item.descripcion %}{{ li|escape }}{% if not forloop.last %}||{% endif %}{% endfor %}{% endif %}"
+            >
+              <div class="tabla-card__media" style="--img:url('{% static item.img %}');"></div>
+
+              <div class="tabla-card__body tabla-card__body--compact">
+                <div class="tabla-card__head">
+                  <h3 class="tabla-card__title">{{ item.nombre }}</h3>
+                </div>
+
+                {% if item.precio %}
+                  <div class="tabla-card__price">{{ item.precio }}</div>
+                {% endif %}
+                
+              </div>
+            </article>
+          {% endfor %}
+
+        </div>
+      </div>
+    {% endfor %}
+
+    <div class="center tablas-actions">
+        <a class="btn btn--primary btn--same" href="#contacto">Cotizar</a>
+        <a class="btn btn--ghost btn--same" href="#galeria">Ver más</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- GALERÍA -->
+<section class="section section--photo" id="galeria" style="--bg-image:url('{% static 'img/galeria/g12.jpg' %}');">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Galería</h2>
+      <p class="section__lead">Una muestra real de nuestro estilo y montaje.</p>
+    </div>
+
+    <div class="gallery">
+      {% for img in gallery_images %}
+        <div class="gallery__item">
+          <img
+            src="{% static img %}"
+            data-full="{% static img %}"
+            data-index="{{ forloop.counter0 }}"
+            alt="Galería La Dolce Mammina"
+            loading="lazy"
+            />
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 2DO VIDEO  -->
+<section class="section section--video-break">
+  <video autoplay muted loop playsinline>
+    <source src="{% static 'video/video_tablas2.mp4' %}" type="video/mp4">
+  </video>
+
+  <div class="video-overlay">
+    <h2>Hecho para compartir</h2>
+    <p>Sabores, aromas y detalles que se quedan en la memoria.</p>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="section section--photo" id="opiniones" style="--bg-image:url('{% static 'img/galeria/g16.jpg' %}');">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Opiniones de clientes</h2>
+      <p class="section__lead">Confianza que se construye con eventos bien hechos.</p>
+    </div>
+
+    <div class="testimonials">
+      <article class="quote">
+        <p>“Puntualidad, orden y un servicio excelente. Se notó la experiencia en todo momento.”</p>
+        <div class="quote__meta">
+          <span class="dot"></span>
+          <strong>Cliente</strong> <span class="muted">• Facebook/Google</span>
+        </div>
+      </article>
+
+      <article class="quote">
+        <p>“La presentación y el sabor impecables. Nuestro evento salió perfecto y sin estrés.”</p>
+        <div class="quote__meta">
+          <span class="dot"></span>
+          <strong>Cliente</strong> <span class="muted">• Recomendación</span>
+        </div>
+      </article>
+
+      <article class="quote">
+        <p>“El equipo muy profesional: garzones atentos y la barra fue un hit. Recomendadísimo.”</p>
+        <div class="quote__meta">
+          <span class="dot"></span>
+          <strong>Cliente</strong> <span class="muted">• Instagram</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section section--photo" id="contacto" style="--bg-image:url('{% static 'img/galeria/g22.jpg' %}');">
+  <div class="container contact">
+    <div class="contact__left">
+      <h2 class="section__title">Cotiza tu evento</h2>
+      <p class="muted">Cuéntanos lo básico y te respondemos lo antes posible.</p>
+
+      <div class="contact__box">
+        <div class="contact__item">
+          <span class="contact__icon">📍</span>
+          <div>
+            <strong>Ubicación</strong>
+            <div class="muted">Región Metropolitana, Santiago, Chile</div>
+          </div>
+        </div>
+
+        <div class="contact__item">
+          <span class="contact__icon">📞</span>
+          <div>
+            <strong>Teléfono</strong>
+            <div class="muted">+56 9 9573 9859</div>
+          </div>
+        </div>
+
+        <div class="contact__item">
+          <span class="contact__icon">✉️</span>
+          <div>
+            <strong>Email</strong>
+            <div class="muted">sofiap@ladolcemammina.cl</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact__right">
+      <!-- ✅ FORM con ganchos para AJAX -->
+      <form id="quoteForm" class="form" method="post" action="#contacto" novalidate>
+        {% csrf_token %}
+
+        {# token anti doble envío (si lo estás usando en views) #}
+        {% if form_token %}
+          <input type="hidden" name="form_token" value="{{ form_token }}">
+        {% endif %}
+
+        <div class="form__grid">
+
+          <!-- Nombre -->
+          <div class="form__field">
+            <label class="form__label" for="id_name">Nombre</label>
+            <input
+              class="form__input"
+              type="text"
+              id="id_name"
+              name="name"
+              placeholder="Nombre y apellido"
+              autocomplete="name"
+              required
+            >
+            <div class="form__error" data-error-for="name"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="form__field">
+            <label class="form__label" for="id_email">Email</label>
+            <input
+              class="form__input"
+              type="email"
+              id="id_email"
+              name="email"
+              placeholder="tu@email.com"
+              autocomplete="email"
+              required
+            >
+            <div class="form__error" data-error-for="email"></div>
+          </div>
+
+          <!-- Teléfono -->
+          <div class="form__field">
+            <label class="form__label" for="id_phone">Teléfono</label>
+            <input
+              class="form__input"
+              type="tel"
+              id="id_phone"
+              name="phone"
+              placeholder="+56 9 1234 5678"
+              autocomplete="tel"
+              inputmode="tel"
+              required
+            >
+            <div class="form__error" data-error-for="phone"></div>
+          </div>
+
+          <!-- Tipo de evento -->
+          <div class="form__field">
+            <label class="form__label" for="id_event_type">Tipo de evento</label>
+            <select class="form__input form__select" id="id_event_type" name="event_type" required>
+              <option value="" selected disabled>Selecciona un tipo</option>
+              {% for value, label in form.fields.event_type.choices %}
+                {% if value %}
+                  <option value="{{ value }}">{{ label }}</option>
+                {% endif %}
+              {% endfor %}
+            </select>
+            <div class="form__error" data-error-for="event_type"></div>
+          </div>
+
+          <!-- Fecha -->
+          <div class="form__field">
+            <label class="form__label" for="id_date">Fecha</label>
+            <input
+              class="form__input"
+              type="date"
+              id="id_date"
+              name="date"
+              required
+            >
+            <div class="form__error" data-error-for="date"></div>
+          </div>
+
+          <!-- Invitados -->
+          <div class="form__field">
+            <label class="form__label" for="id_guests">N° de invitados</label>
+            <input
+              class="form__input"
+              type="number"
+              id="id_guests"
+              name="guests"
+              placeholder="Ej: 60"
+              min="1"
+              max="500"
+              inputmode="numeric"
+              required
+            >
+            <div class="form__hint">Máximo 500 invitados. Si es más, indícalo en el mensaje.</div>
+            <div class="form__error" data-error-for="guests"></div>
+          </div>
+
+          <!-- Mensaje -->
+          <div class="form__field form__field--full">
+            <label class="form__label" for="id_message">Cuéntanos lo que necesitas</label>
+            <textarea
+              class="form__input form__textarea"
+              id="id_message"
+              name="message"
+              placeholder="Lugar, horario, tipo de servicio, etc."
+              rows="5"
+              required
+            ></textarea>
+            <div class="form__error" data-error-for="message"></div>
+          </div>
+
+          <div class="form__actions">
+            <button id="quoteSubmitBtn" class="btn btn--primary" type="submit">
+              Enviar solicitud
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Mapa (Santiago) -->
+    <div class="contact__map" aria-label="Mapa de Santiago">
+      <div class="map_glass">
+        <iframe
+          class="map_iframe"
+          src="https://www.google.com/maps?q=Santiago%20de%20Chile&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+          title="Mapa de Santiago de Chile">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" type="button" aria-label="Cerrar">×</button>
+  <button class="lightbox__prev" type="button" aria-label="Anterior">‹</button>
+
+  <figure class="lightbox__figure" role="dialog" aria-modal="true">
+    <img class="lightbox__img" alt="">
+    <figcaption class="lightbox__caption"></figcaption>
+  </figure>
+
+  <button class="lightbox__next" type="button" aria-label="Siguiente">›</button>
+</div>
+<!-- /Lightbox -->
+
+<div class="modal" id="catalogoModal" aria-hidden="true">
+  <div class="modal__backdrop" data-modal-close="catalogo"></div>
+
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="catalogoModalTitle">
+    <button class="modal__close" type="button" aria-label="Cerrar" data-modal-close="catalogo">×</button>
+
+    <div class="modal__content">
+      <div class="modal__media">
+        <img id="catalogoModalImg" src="" alt="" loading="lazy">
+      </div>
+
+      <div class="modal__info">
+        <div class="modal__body">
+          <h3 id="catalogoModalTitle"></h3>
+          <p id="catalogoModalSubtitle" class="modal__subtitle"></p>
+
+          <ul id="catalogoModalList" class="modal__list"></ul>
+
+          <div id="catalogoModalPrice" class="modal__price"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ CONTENEDOR GLOBAL PARA TOASTS (Django messages) -->
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="toast toast--{{ message.tags|default:'info' }}" role="status">
+        <div class="toast__body">{{ message }}</div>
+        <button class="toast__close" type="button" aria-label="Cerrar">×</button>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+<script>
+(() => {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const targets = document.querySelectorAll(`
+    .section__head > *,
+    .hero__copy > *,
+    .hero__card,
+    .cards > *,
+    .tabla-card,
+    .gallery__item,
+    .testimonials .card,
+    .contact .card
+  `);
+
+  if (!targets.length) return;
+
+  targets.forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.setProperty('--reveal-delay', `${Math.min((i % 6) * 60, 240)}ms`);
+  });
+
+  if (prefersReduced) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+
+  targets.forEach(el => io.observe(el));
+})();
+</script>
+
+<script>
+  // Cerrar toasts (mensajes)
+  (function(){
+    document.addEventListener('click', function(e){
+      const btn = e.target.closest('.toast__close');
+      if(!btn) return;
+      const toast = btn.closest('.toast');
+      if(toast) toast.remove();
+    }, { passive: true });
+  })();
+</script>
+
+{% endblock %}
