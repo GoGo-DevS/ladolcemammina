@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,18 +21,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-2#euw-q#mc@b(28a-^$pe1)bg)ua8=n^q(9o6(&4=3x1(+j+1^'
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY",
+    "django-insecure-2#euw-q#mc@b(28a-^$pe1)bg)ua8=n^q(9o6(&4=3x1(+j+1^",
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
-    "192.168.1.13",
-    "localhost",
-    "127.0.0.1",
-    "192.168.1.10",
-    "192.168.100.25",
-    "*"
+    host.strip()
+    for host in os.environ.get(
+        "ALLOWED_HOSTS",
+        ".onrender.com,localhost,127.0.0.1,192.168.1.13,192.168.1.10,192.168.100.25",
+    ).split(",")
+    if host.strip()
 ]
 
 
@@ -50,6 +54,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -125,6 +130,15 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'banqueteriapp' / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 # Email (SMTP) - Gmail
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
@@ -133,19 +147,19 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
 # IMPORTANTE: usa contraseña de aplicación (App Password), NO tu password normal
-EMAIL_HOST_USER = "diegodinamarca.a@gmail.com"
-EMAIL_HOST_PASSWORD = "vnhr pllc cbci uqam"
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 
 DEFAULT_FROM_EMAIL = f'La Dolce Mammina <{EMAIL_HOST_USER}>'
 # Destinatario fijo para las cotizaciones (donde quieres recibirlas)
-CONTACT_TO_EMAIL = "diegodinamarca.a@gmail.com"
+CONTACT_TO_EMAIL = os.environ.get("CONTACT_TO_EMAIL", EMAIL_HOST_USER)
 
 # Logo para emails (ruta RELATIVA dentro de /static/)
 # Asegúrate que el archivo exista en: banqueteriaapp/static/img/galeria/logo.png
 EMAIL_LOGO_STATIC = "img/galeria/logo.png"
 
 # dominio/base url (en dev puede ser localhost)
-SITE_URL = "http://127.0.0.1:8000"
+SITE_URL = os.environ.get("SITE_URL", "http://127.0.0.1:8000")
 
 # ruta del logo en static
 EMAIL_LOGO_PATH = "img/galeria/logo.png"
